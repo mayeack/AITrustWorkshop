@@ -16,7 +16,7 @@ All lab work happens in your web browser; there is nothing to install. Before yo
 | **Environment** | **What it is** | **Used in** |
 | --- | --- | --- |
 | **Attack console** | Replays a known exploit against a PseudoCo web server, at `/attack-ui` on your PseudoCo Assistant address | Labs 1 and 7 |
-| **Splunk Enterprise Security** | The finding, the AI SOC analyst's triage, the investigation and its response plan, the Security Assistant, and the Splunk SOAR actions it runs | Labs 1 to 7 |
+| **Splunk Enterprise Security** | The finding, the Agentic SOC's triage, the investigation and its response plan, the Security Assistant, and the Splunk SOAR actions it runs | Labs 1 to 7 |
 | **PatchBot** | The synthetic patching agent's own pages, at `/patchbot-ui` on your PseudoCo Assistant address: its MCP servers and its activity | Labs 5 and 6 |
 | **Change Board** | The synthetic change board where a human approves or rejects production changes, at `/change-board-ui` on your PseudoCo Assistant address | Lab 6 |
 | **Splunk Observability Cloud** | Splunk Agent Observability: every PatchBot run as a trace, and the Controls that judge each tool call | Lab 4 |

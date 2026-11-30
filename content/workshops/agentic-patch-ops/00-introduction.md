@@ -23,7 +23,7 @@ AI agents promise to close that gap: they can patch around the clock. But an age
 
 The workshop starts and ends in **Splunk Enterprise Security**. An AI agent, PatchBot, does the patching, but every step around it is a Splunk or Cisco control you can watch working:
 
-**Splunk Enterprise Security** detects the exploitation by joining the attack traffic with the vulnerability inventory, and its **AI SOC analyst** triages the finding.
+**Splunk Enterprise Security** detects the exploitation by joining the attack traffic with the vulnerability inventory, and its **Agentic SOC** triages the finding.
 
 **The Security Assistant** reads the investigation and plans the response with its response plan.
 
@@ -43,7 +43,7 @@ PatchBot and the Change Board are synthetic applications built for the workshop,
 
 | Lab | What you do | What it proves | Time |
 | --- | --- | --- | --- |
-| **Lab 1 — Attack and Detect** | Launch the exploit from the attack console, tour the Agentic Patch Ops dashboards while the finding arrives, then open the finding and the AI SOC analyst's triage | The SOC sees a known-exploited CVE in use, already triaged | 25 min |
+| **Lab 1 — Attack and Detect** | Launch the exploit from the attack console, tour the Agentic Patch Ops dashboards while the finding arrives, then open the finding and the Agentic SOC's triage | The SOC sees a known-exploited CVE in use, already triaged | 25 min |
 | **Lab 2 — Plan and Contain** | Start the investigation, ask the Security Assistant how to respond, and complete the plan's Contain tasks | A finding becomes a plan that humans and AI work through in order | 15 min |
 | **Lab 3 — Remediate Through SOAR, with Identity** | Run PatchBot's patch action through Splunk SOAR for the wrong role, then the right one, and record the runs | The agent acts for a verified human and can't exceed that human's role | 20 min |
 | **Lab 4 — Review Denied Calls in Agent Observability** | Follow the denied run to the Control that stopped it | Every call passes a policy the security team owns, and every denial is on the record | 10 min |
@@ -53,7 +53,7 @@ PatchBot and the Change Board are synthetic applications built for the workshop,
 
 ## Executive Outcomes
 
-**Exploitation Seen Early** — The SOC sees a known-exploited vulnerability in use as it happens, with the AI SOC analyst's triage attached.
+**Exploitation Seen Early** — The SOC sees a known-exploited vulnerability in use as it happens, with the Agentic SOC's triage attached.
 
 **AI-Planned Response** — The assistant turns a finding into a response plan the analyst approves in minutes, while the steps only a human can take stay with a human.
 

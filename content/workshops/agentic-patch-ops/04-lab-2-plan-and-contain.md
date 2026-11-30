@@ -46,7 +46,7 @@ Click on **Start investigation** at the top of the finding.
 
 The investigation opens on its Overview: one case for the finding, the AI's summary and the attack's techniques, under an ID the whole team can refer to.
 
-Summary — The AI SOC analyst's summary of the investigation, with its disposition and confidence. It already scopes the response to every server that shares the flaw, not only the one under attack.
+Summary — The Agentic SOC's summary of the investigation, with its disposition and confidence. It already scopes the response to every server that shares the flaw, not only the one under attack.
 
 MITRE ATT&CK map — The techniques the detection observed, placed on the ATT&CK matrix. It puts the incident in the language threat teams and auditors share.
 
