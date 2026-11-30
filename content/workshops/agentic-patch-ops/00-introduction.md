@@ -68,7 +68,7 @@ PatchBot and the Change Board are synthetic applications built for the workshop,
 | Lab | What you do | What it proves | Time |
 | --- | --- | --- | --- |
 | **Lab 1 — Attack and Detect** | Launch the exploit from the Attack Console, tour the dashboards in Splunk Core while the finding arrives, then open the finding and the Agentic SOC's triage | Splunk Enterprise Security detects the exploited server, already triaged | 25 min |
-| **Lab 2 — Plan and Contain** | Start the investigation, ask the Security Assistant how to respond, and complete the plan's Contain tasks | The Security Assistant plans the response, and the investigation's response plan tracks who does what | 15 min |
+| **Lab 2 — Plan and Contain** | Start the investigation, ask the Security Assistant how to respond, and complete the plan's Contain tasks | The Security Assistant recommends the response, and the investigation's response plan tracks who does what | 15 min |
 | **Lab 3 — Remediate Through SOAR, with Identity** | Run PatchBot's patch action through Splunk SOAR for the wrong role, then the right one, and record the runs | The agent acts for a verified human and never exceeds that human's authority | 20 min |
 | **Lab 4 — Review Denied Calls in Agent Observability** | Follow the denied run to the Control that stopped it, and end the review task | Every call passes a policy the security team owns, and every denial is on the record | 10 min |
 | **Lab 5 — Approve the Normal Change** | Sign in with Cisco Duo as the Change Approver, approve the normal change, and confirm it from Splunk SOAR | Standard changes are applied automatically; normal changes wait for approval | 10 min |
