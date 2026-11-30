@@ -112,7 +112,7 @@ Click on **Start**.
 
 The first Close task confirms what Splunk did on its own.
 
-Description — The TA-patchbot search sets the investigation to Resolved within a minute of the last verified fix and adds the PatchBot: verified fix note. The automation's work is checked by a person before the plan closes.
+Description — The TA-patchbot search sets the investigation to Resolved within a minute of the last verified fix and adds the PatchBot: verified fix note. The automation's work is checked by a human before the plan closes.
 
 Click on **End**.
 

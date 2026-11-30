@@ -28,7 +28,7 @@ Start the plan's approval task, sign in to the Change Board with Cisco Duo as sa
 
 Not every change needs a meeting. A standard change is pre-approved: the same package, a tested fix, a documented rollback, and no production server. Development and staging were patched under one in Lab 3.
 
-Production needs a normal change, decided by a person with the Change Approver role and never by the person who requested it. The approval releases the queued work: PatchBot patches and verifies production on its own, and Splunk SOAR reads the outcome back.
+Production needs a normal change, decided by a human with the Change Approver role and never by the human who requested it. The approval releases the queued work: PatchBot patches and verifies production on its own, and Splunk SOAR reads the outcome back.
 
 ## Labs
 
@@ -48,7 +48,7 @@ Click on **Start**.
 
 ![Approval task in progress](/images/image-726.png)
 
-The first Verify task holds production until a person decides it.
+The first Verify task holds production until a human decides it.
 
 Description — The normal change for the production servers waits on the Change Board, where a Change Approver decides it; nobody approves their own request. The approval runs the production patches on its own, each call judged by the Controls again.
 
@@ -76,7 +76,7 @@ Type the workshop code your instructor gave you and click on **Verify**.
 
 ![PseudoCo Assistant](/images/image-729.png)
 
-Cisco Duo verified the person, not just a password, and sam.ortiz's Change Approver role comes from a Duo group.
+Cisco Duo verified the human, not just a password, and sam.ortiz's Change Approver role comes from a Duo group.
 
 Open `/change-board-ui` on your PseudoCo Assistant address.
 
@@ -92,7 +92,7 @@ The Change Board is a synthetic change-management application built for this wor
 
 ![Change Board](/images/image-730.png)
 
-The Change Board is where a person, never the agent, decides a production change.
+The Change Board is where a human, never the agent, decides a production change.
 
 Awaiting approval — The normal change from Lab 3, for both production servers, requested by dana.lee and opened from Splunk SOAR for your investigation. The pre-approved standard change for development and staging has already closed.
 
@@ -164,7 +164,7 @@ Respond — The get change status action, completed, with its results a click aw
 
 ## Outcome
 
-Lab 6 keeps people where they matter: production waits for an approver, and everything else flows.
+Lab 6 keeps humans where they matter: production waits for an approver, and everything else flows.
 
 **Standard** — Pre-approved changes run at once, under a named template and its criteria.
 
@@ -175,7 +175,7 @@ Lab 6 keeps people where they matter: production waits for an approver, and ever
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — Governed Automation.** One action hands the work to an agent, pre-approved changes run at once, and production still waits for a person, with every decision on the record.
+**Executive outcome — Governed Automation.** One action hands the work to an agent, pre-approved changes run at once, and production still waits for a human, with every decision on the record.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->

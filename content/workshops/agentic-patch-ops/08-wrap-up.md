@@ -19,14 +19,14 @@ weight      = 70
 
 **The gap.** Exploitation moves faster than patching, and an AI agent that can patch production acts with whatever access it is given, on tools someone else wrote. Without controls, speed comes at the price of change control, least privilege and proof.
 
-**The value.** Splunk runs the response from detection to resolution, and the agent does the patching inside controls a person can see: vetted tools, a verified operator, a policy check on every call, a person for production, and a fix proven by evidence.
+**The value.** Splunk runs the response from detection to resolution, and the agent does the patching inside controls a human can see: vetted tools, a verified operator, a policy check on every call, a human for production, and a fix proven by evidence.
 
 | **Outcome** | **What it means** | **Grounded in** |
 | --- | --- | --- |
 | **Exploitation Seen Early** | The SOC sees a known-exploited CVE in use, with the AI analyst's triage attached. | Splunk Enterprise Security, AI SOC analyst |
 | **AI-Planned Response** | The assistant turns a finding into a patch plan the analyst approves in minutes. | Splunk Enterprise Security, Security Assistant |
 | **Trusted Agents** | A verified operator, a policy check on every call, and only vetted tools. | Cisco Duo, Splunk Agent Observability Controls, Cisco AI Defense MCP Scanner |
-| **Governed Automation** | One action hands the work to an agent; production still waits for a person. | Splunk SOAR, Change Board |
+| **Governed Automation** | One action hands the work to an agent; production still waits for a human. | Splunk SOAR, Change Board |
 | **Closed-Loop Proof** | The investigation resolves from verified fixes, and the plan records every step and the time to remediate. | Splunk Enterprise Security, the Agentic Patch Ops app |
 
 **What's next.** The question is no longer *whether* agents will patch production. It's whether you can prove, for every change they make, what was exploited, who it acted for, what was allowed, and who approved it.

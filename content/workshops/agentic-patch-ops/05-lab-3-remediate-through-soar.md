@@ -15,7 +15,7 @@ aliases     = ["/workshops/agentic-patch-ops/05-lab-3-patch/", "/workshops/agent
 <!-- persona:start -->
 
 {{% notice style="info" title="Who this is for" icon="users" %}}
-**Security architects**, **IT operations leaders** and **AI governance** teams. Primary question: _When an AI agent acts for us, how do we know it only does what that person may do?_
+**Security architects**, **IT operations leaders** and **AI governance** teams. Primary question: _When an AI agent acts for us, how do we know it only does what that human may do?_
 {{% /notice %}}
 
 <!-- persona:end -->
@@ -30,7 +30,7 @@ The plan's remediation runs as a Splunk SOAR action: the PatchBot connector hand
 
 Before PatchBot acts, three checks run. Its tools must have a clean Cisco AI Defense MCP Scanner verdict, or it refuses the job. Cisco Duo's directory gives the operator's role. Splunk Agent Observability Controls judge every tool call against that role before it runs.
 
-Changes follow the change model. Non-production servers fall under a pre-approved standard change and are patched at once; production servers get a normal change that waits for a person.
+Changes follow the change model. Non-production servers fall under a pre-approved standard change and are patched at once; production servers get a normal change that waits for a human.
 
 ## Labs
 
@@ -72,9 +72,9 @@ In the Security Assistant, type the example prompt, replacing INVESTIGATION-ID w
 
 ![Action for approval](/images/image-686.png)
 
-The Security Assistant prepares the Splunk SOAR action and stops for your approval: nothing runs until a person reviews it.
+The Security Assistant prepares the Splunk SOAR action and stops for your approval: nothing runs until a human reviews it.
 
-Get SOAR Actions, Choose SOAR Action and Prepare SOAR Action — The assistant found the PatchBot connector and chose its patch servers action. The AI picks the tool; a person still decides to use it.
+Get SOAR Actions, Choose SOAR Action and Prepare SOAR Action — The assistant found the PatchBot connector and chose its patch servers action. The AI picks the tool; a human still decides to use it.
 
 PatchBot - patch servers — The action card: the target (this investigation), the asset and the parameters, with Run action and Cancel. This is the approval step the security team required for every PatchBot action.
 
@@ -94,7 +94,7 @@ Check that **operator** is ravi.patel, then click on **Run action**.
 
 PatchBot refused every change: ravi.patel's role doesn't cover these servers, so nothing was patched.
 
-Connector report — Denied for ravi.patel, a Windows Patch Operator, on every server, with the reason in the security team's own words. The person asking learns why, and which role would be allowed.
+Connector report — Denied for ravi.patel, a Windows Patch Operator, on every server, with the reason in the security team's own words. The human asking learns why, and which role would be allowed.
 
 Approved parameters — Exactly what ran: the CVE, the investigation, the operator, the reason and the requester, with the SOAR action run ID. Every automated action is attributable.
 
@@ -128,9 +128,9 @@ Click on **Run action**.
 
 ![Standard and normal changes](/images/image-694.png)
 
-This time PatchBot worked within the change model: what was pre-approved ran at once, and production waits for a person.
+This time PatchBot worked within the change model: what was pre-approved ran at once, and production waits for a human.
 
-Connector report — The development and staging servers patched and verified under a standard change, and one normal change for both production servers, waiting for the Change Board. The agent moved fast where policy allows and stopped where policy requires a person.
+Connector report — The development and staging servers patched and verified under a standard change, and one normal change for both production servers, waiting for the Change Board. The agent moved fast where policy allows and stopped where policy requires a human.
 
 Approved parameters — The same request with dana.lee as the operator, and its SOAR action run ID.
 
@@ -211,7 +211,7 @@ Lab 3 makes one request twice: it is denied for the wrong role, and carried out 
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — Trusted Agents.** Every action the agent takes runs for a verified person and passes a policy check first, so automation can never do more than the person who asked.
+**Executive outcome — Trusted Agents.** Every action the agent takes runs for a verified human and passes a policy check first, so automation can never do more than the human who asked.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->

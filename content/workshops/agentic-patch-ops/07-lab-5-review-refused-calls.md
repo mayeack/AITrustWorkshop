@@ -58,7 +58,7 @@ Type the workshop code your instructor gave you and click on **Verify**.
 
 ![PseudoCo Assistant](/images/image-714.png)
 
-The PseudoCo Assistant opens signed in as dana.lee: Cisco Duo verified the person, not just a password, and the Linux Patch Operator role comes from a Duo group.
+The PseudoCo Assistant opens signed in as dana.lee: Cisco Duo verified the human, not just a password, and the Linux Patch Operator role comes from a Duo group.
 
 Open `/patchbot-ui` on your PseudoCo Assistant address.
 
@@ -156,7 +156,7 @@ Click on **End**.
 
 The review is recorded: the denied calls from Lab 4 and the refused server from this lab.
 
-Remediate — Both tasks ended. The plan moves on to Verify, where production waits for a person.
+Remediate — Both tasks ended. The plan moves on to Verify, where production waits for a human.
 
 ## Outcome
 

@@ -102,11 +102,11 @@ Click on **Initiators and Roles** in the left navigation.
 
 ![Initiators and Roles](/images/image-657.png)
 
-Initiators and Roles shows who PatchBot acted for, with which role, and how that person signed in.
+Initiators and Roles shows who PatchBot acted for, with which role, and how that human signed in.
 
 Sessions by role and sign-in method — Each PatchBot session, with the operator's role and whether Cisco Duo gave it. Lab 3 adds a session for each operator it runs as.
 
-Initiators with denied calls — The people PatchBot was denied tool calls for. An agent's denials stay tied to the person it acted for.
+Initiators with denied calls — The humans PatchBot was denied tool calls for. An agent's denials stay tied to the human it acted for.
 
 Click on **Tool-Call Policy** in the left navigation.
 
@@ -162,7 +162,7 @@ Click on **Mission Control**.
 
 Type **Active exploitation of CVE-2021-41773** in the search box at the top right of the Analyst Queue and press Enter, then click on **Findings**.
 
-The Analyst Queue is where detections become casework: every finding and investigation waits here for a person to own and resolve it.
+The Analyst Queue is where detections become casework: every finding and investigation waits here for a human to own and resolve it.
 
 Filters — The search, the type and the time range narrow the queue to one kind of finding. In a busy SOC, this is how an analyst works one incident without the noise of the rest.
 
@@ -190,7 +190,7 @@ Description — Names the attacking address, what the server answered, the CVE's
 
 Owner, Status, Urgency, Sensitivity and Disposition — Who owns the finding and how it is judged. Filling them is what turns an alert into accountable casework.
 
-Summary — The AI SOC analyst's determination, severity and confidence, with a plain-language explanation. The machine's judgment arrives with its reasoning, so a person can accept or overturn it.
+Summary — The AI SOC analyst's determination, severity and confidence, with a plain-language explanation. The machine's judgment arrives with its reasoning, so a human can accept or overturn it.
 
 Under the summary, three closed sections show how the AI SOC analyst reached its verdict. Click on **Evidence**.
 
@@ -212,7 +212,7 @@ Click on **Justification**.
 
 ![Justification](/images/image-667.png)
 
-Justification — The reasoning behind the verdict, step by step: what the finding says, what the searches found and what the scanner data confirms. A person can check each step rather than trust the conclusion.
+Justification — The reasoning behind the verdict, step by step: what the finding says, what the searches found and what the scanner data confirms. A human can check each step rather than trust the conclusion.
 
 ## Outcome
 
@@ -222,7 +222,7 @@ Lab 1 turns a known vulnerability into a confirmed, triaged incident within minu
 
 **Correlation** — One detection joins the attack with the vulnerability inventory, so the finding names the exploited server and every other server that shares the flaw.
 
-**Triage** — The AI SOC analyst judges the finding and shows its justification, tools and evidence before a person opens it.
+**Triage** — The AI SOC analyst judges the finding and shows its justification, tools and evidence before a human opens it.
 
 <!-- exec-outcome:start -->
 
