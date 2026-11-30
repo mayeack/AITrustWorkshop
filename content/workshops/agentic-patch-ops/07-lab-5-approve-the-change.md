@@ -1,6 +1,6 @@
 +++
 title       = "Lab 5 — Approve the Normal Change"
-description = "Start the approval task, sign in with Cisco Duo as the Change Approver, approve the normal change and confirm it from Splunk SOAR."
+description = "Start the approval task, sign in with Cisco Duo as the Change Approver, approve the normal change, then run Splunk SOAR's apply change to have PatchBot patch the production servers."
 duration    = "10 min"
 weight      = 55
 aliases     = ["/workshops/agentic-patch-ops/06-lab-4-defend/", "/workshops/agentic-patch-ops/06-lab-4-approve-the-change/", "/workshops/agentic-patch-ops/08-lab-6-approve-the-change/"]
@@ -21,14 +21,14 @@ aliases     = ["/workshops/agentic-patch-ops/06-lab-4-defend/", "/workshops/agen
 <!-- persona:end -->
 
 {{% notice style="info" title="Objective" icon="target" %}}
-Start the plan's approval task, sign in with Cisco Duo as sam.ortiz, the Change Approver, approve the normal change on the Change Board, and confirm it from Splunk SOAR before ending the task.
+Start the plan's approval task, sign in with Cisco Duo as sam.ortiz, the Change Approver, approve the normal change on the Change Board, then confirm the approval from Splunk SOAR and run its apply change before ending the task.
 {{% /notice %}}
 
 ## Background
 
 A standard change is pre-approved, so it is applied automatically: development and staging were patched under one in Lab 3.
 
-A normal change waits for approval from a human with the Change Approver role. Once it is approved, PatchBot patches and verifies the production servers, and Splunk SOAR reads the outcome back.
+A normal change waits for approval from a human with the Change Approver role. The approval only records the decision: Splunk SOAR's apply change then has PatchBot patch and verify the production servers.
 
 ## Labs
 
@@ -50,7 +50,7 @@ Click on **Start**.
 
 The first Verify task holds the normal change until a Change Approver approves it.
 
-Respond — The **get change status - PatchBot** action. You confirm the approval from Splunk SOAR at the end of this lab.
+Respond — The **get change status - PatchBot** and **apply change - PatchBot** actions. At the end of this lab, Splunk SOAR reads the approval back and then applies the change.
 
 ### Lab 5.2 Sign In as the Change Approver
 
@@ -106,7 +106,7 @@ Type the note and click on **Approve**.
 
 ![Nothing awaiting approval](/images/image-732.png)
 
-The normal change is approved, and PatchBot patches the production servers under it.
+The normal change is approved and waits for Splunk SOAR to apply it: the approval only records the decision.
 
 ### Lab 5.4 Confirm the Change in Splunk SOAR
 
@@ -134,13 +134,17 @@ Click on **View results**.
 
 Splunk SOAR reads the change back from PatchBot, in the investigation's automation history.
 
-Status and approver — Closed, approved by sam.ortiz, with both production servers patched. The SOC confirms the change from its own console, not from the agent's word.
+Status and approver — Approved by sam.ortiz, and nothing is patched yet. The SOC confirms the approval from its own console, not from the agent's word.
 
 Click on the **Response** tab.
 
 ![Approval task in progress](/images/image-738.png)
 
-Click on **End**.
+Under **Respond**, click on the run button to the left of **apply change - PatchBot**. Type the same change ID in **change_id**, click on **Run action**, then **View results**.
+
+Splunk SOAR has PatchBot patch both production servers under the approved change, each call judged by the Controls, and the change closes.
+
+Click on the **Response** tab, then on **End**.
 
 ![Approval task ended](/images/image-739.png)
 
@@ -148,18 +152,18 @@ The approval is recorded on its task, beside the change status that confirmed it
 
 ## Outcome
 
-Lab 5 keeps humans where they matter: normal changes wait for approval, and standard changes are applied automatically.
+Lab 5 keeps humans where they matter: normal changes wait for approval before Splunk SOAR applies them, and standard changes are applied automatically.
 
 **Standard** — Standard changes are applied automatically.
 
 **Normal** — Normal changes wait for approval from a Change Approver, signed in with Cisco Duo.
 
-**Confirmed** — Splunk SOAR reads the approved change and its outcome back into the investigation.
+**Applied** — Splunk SOAR reads the approval back, then applies the change and records its outcome in the investigation.
 
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — Governed Automation.** One action hands the work to an agent: standard changes are applied automatically, normal changes wait for approval, and every decision is on the record.
+**Executive outcome — Governed Automation.** One action hands the work to an agent: standard changes are applied automatically, normal changes wait for approval before Splunk SOAR applies them, and every decision is on the record.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->
