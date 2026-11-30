@@ -9,7 +9,7 @@ weight      = 5
 
 {{< tour >}}
 
-## The Problem: Exploitation Moves Faster Than Patching
+## The Problem: More Attacks, Less Time to Patch
 
 Every week the scanners report more vulnerabilities than a team can patch, and attackers go straight for the ones in CISA's Known Exploited Vulnerabilities catalog. The question that matters is not which CVEs exist, but *which one is being exploited right now, and how fast can we close it everywhere it lives?*
 
@@ -29,17 +29,23 @@ It also explains why defenders fall behind. They have to fix every security-crit
 
 Meanwhile, AI coding tools add code faster than ever, much of the internet runs on open-source code that volunteers maintain, and the AI labs' own programs for finding and fixing bugs have surfaced far more vulnerabilities without slowing the rise in exploits. Bridgewater's verdict is its title: current efforts aren't enough.
 
-AI agents promise to close the gap from the defender's side: they can patch around the clock. But an agent that can patch production can also break it. It acts with whatever access it is given, and nobody can tell afterwards who it acted for unless that was recorded at the time.
+**More attacks in less time means everyone has to patch faster.** There are only two ways to do it: a massive increase in headcount, or a massive increase in agentic response and patching. The window to patch is about a third of what it was, so closing every exploited vulnerability in time takes close to three times the patching capacity, on a list that keeps growing. No team can hire that fast.
 
-**Patching at machine speed needs the same governance as patching by hand: a confirmed incident, a plan, a verified operator, an approved normal change, and proof that the fix worked.**
+**Agentic hacking leaves no other choice.** Attackers already use AI agents to find exploitable bugs. An agent works around the clock and never waits for a shift change, a ticket queue or a change meeting. A defense that waits will stay behind.
+
+**Only with trust can you deploy an agentic solution.** An agent that can patch production can also break it. It acts with whatever access it is given, and nobody can tell afterwards who it acted for unless that was recorded at the time. No team will hand production to an agent it can't trust, however fast it patches.
+
+**The speed has to come from agents, and only with trust can you deploy them. The controls are what make it safe to turn them on: a confirmed incident, a plan, a verified operator, an approved normal change, and proof that the fix worked.**
 
 ---
 
-## The Solution: Splunk Runs the Response, an Agent Does the Patching
+## The Solution: Splunk's Agentic SOC Runs the Response, an Agent Does the Patching
 
-> **The only answer to agentic hacking is an Agentic SOC combined with Agentic Patching.**
+> **You can't out-hire agentic hacking. The only answer is an Agentic SOC combined with Agentic Patching.**
 
-The workshop starts and ends in **Splunk Enterprise Security**. An AI agent, PatchBot, does the patching, but every step around it is a Splunk or Cisco control you can watch working:
+It takes both. The Agentic SOC answers *which vulnerability is being exploited right now*; without agentic patching, the fix still waits in a queue. Agentic patching answers *how fast can we close it everywhere it lives*; without the Agentic SOC, it doesn't know where to start.
+
+**Trust is what lets you deploy them.** So the workshop puts the two together inside controls you can see. It starts and ends in **Splunk Enterprise Security**. An AI agent, PatchBot, does the patching, and every step around it is a Splunk or Cisco control you can watch working:
 
 **Splunk Enterprise Security** detects the exploitation by joining the attack traffic with the vulnerability inventory, and its **Agentic SOC** triages the finding.
 
@@ -69,6 +75,8 @@ PatchBot and the Change Board are synthetic applications built for the workshop,
 | **Lab 6 — Close the Loop** | See Splunk resolve the investigation, confirm every server's fix, and try the attack again | The fix is proven, and the whole response is on the record | 10 min |
 
 ## Executive Outcomes
+
+Five outcomes that let you hand patching to agents and still answer for it.
 
 **Exploit Detected** — Splunk Enterprise Security detects the exploited server as it happens, with the Agentic SOC's triage attached.
 

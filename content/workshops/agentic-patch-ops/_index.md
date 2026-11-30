@@ -1,7 +1,7 @@
 +++
 title       = "Agentic Patch Ops"
 linkTitle   = "Agentic Patch Ops"
-description = "From exploit to resolution in Splunk: an AI agent does the patching, under controls a human can see and prove."
+description = "Agentic hacking needs an agentic answer: Splunk's Agentic SOC runs the response and an AI agent does the patching, under controls a human can see and prove."
 duration    = "2 hours"
 difficulty  = "intermediate"
 product     = "Cisco + Splunk"

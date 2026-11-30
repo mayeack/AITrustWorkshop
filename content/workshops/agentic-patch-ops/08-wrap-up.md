@@ -16,9 +16,11 @@ weight      = 70
 
 ## Outcome
 
-**The gap.** Exploitation moves faster than patching, and an AI agent that can patch production acts with whatever access it is given. Without controls, speed comes at the price of change control, least privilege and proof.
+**The gap.** More attacks in less time means everyone has to patch faster. That takes a massive increase in headcount or a massive increase in agentic response and patching, and against agentic hacking only the second keeps pace. But an agent that can patch production acts with whatever access it is given, so without controls the speed comes at the price of change control, least privilege and proof.
 
-**The value.** Splunk runs the response from detection to resolution, and the agent does the patching inside controls a human can see: a verified operator, a policy check on every call, approval for every normal change, and a fix proven by evidence.
+**The value.** An Agentic SOC and agentic patching, working as one response. Splunk runs it from detection to resolution, and the agent does the patching inside controls a human can see: a verified operator, a policy check on every call, approval for every normal change, and a fix proven by evidence. That is patching capacity you can add without adding headcount, and still answer for.
+
+Five outcomes that let you hand patching to agents and still answer for it.
 
 | **Outcome** | **What it means** | **Grounded in** |
 | --- | --- | --- |
@@ -28,4 +30,4 @@ weight      = 70
 | **Governed Automation** | Standard changes are applied automatically; normal changes wait for approval. | Splunk SOAR, Cisco Duo |
 | **Auditable Agentic Ops** | Every agent action, approval and fix is on the record, and the investigation resolves from verified fixes. | Splunk Enterprise Security |
 
-**What's next.** The question is no longer *whether* agents will patch production. It's whether you can prove, for every change they make, what was exploited, who it acted for, what was allowed, and who approved it.
+**What's next.** The question is no longer *whether* agents will patch production: the attackers have settled that. It's whether you can prove, for every change they make, what was exploited, who it acted for, what was allowed, and who approved it. The teams that can prove it get the speed.
