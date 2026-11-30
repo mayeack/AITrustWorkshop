@@ -1,6 +1,6 @@
 +++
 title       = "Lab 3 — Remediate Through SOAR, with Identity"
-description = "Start the Remediate task, ask the Security Assistant to patch through Splunk SOAR for an operator with the wrong role and then the right one, and record the runs."
+description = "Start the Remediate task, ask the Security Assistant to patch through Splunk SOAR for two humans, see the controls let the agent complete only what the human who initiated it has the authority to execute, and record the runs."
 duration    = "20 min"
 weight      = 40
 aliases     = ["/workshops/agentic-patch-ops/05-lab-3-patch/", "/workshops/agentic-patch-ops/05-lab-3-act-through-soar/"]
@@ -206,7 +206,7 @@ Remediate — The patch task ended, with its owner and its note. The review task
 
 ## Outcome
 
-Lab 3 makes one request twice: it is denied for the wrong role, and carried out within the change model for the right one.
+Lab 3 makes one request for two humans, and the controls let the agent complete only what the human who initiated it has the authority to execute: denied for ravi.patel, carried out within the change model for dana.lee.
 
 **Verified operator** — Cisco Duo's directory gives the operator's role on every call.
 
