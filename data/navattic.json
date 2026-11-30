@@ -5,96 +5,96 @@
     "demo_id": "cmwo0hacx004c02mf0v929ilf",
     "flows": {
       "lab-1.1": {
-        "id": "cmwps5ddg000508lbbddrhwf6",
+        "id": "cmx3mjs2d001w02mf7jfpavhb",
         "title": "Lab 1.1 Launch the Exploit"
       },
       "lab-1.2": {
-        "id": "cmwv5zj2q002m02mm13m1do2s",
+        "id": "cmx3mzsdz00uj02mg5vdldhx4",
         "title": "Lab 1.2 Tour the Agentic Patch Ops Dashboards"
       },
       "lab-1.3": {
-        "id": "cmwvfoilq000902ov4grpasha",
+        "id": "cmx3n2e19000402oz9bmq0stv",
         "title": "Lab 1.3 Find the Finding in Enterprise Security"
       },
       "lab-1.4": {
-        "id": "cmwvg700u000202pc6nxj4bpd",
+        "id": "cmx3n561y000002rdh3uu3og0",
         "title": "Lab 1.4 Read the Agentic SOC's Triage"
       },
       "lab-2.1": {
-        "id": "cmwvgbjc1000308k5f9sv1n06",
+        "id": "cmx3ncltj000702nlbucx9wzx",
         "title": "Lab 2.1 Start the Investigation"
       },
       "lab-2.2": {
-        "id": "cmwvged7v000002k3a2q887uj",
+        "id": "cmx3nf6xf000008jsei5p65t4",
         "title": "Lab 2.2 Ask the Security Assistant"
       },
       "lab-2.3": {
-        "id": "cmwvgi92l000408jvf8510v94",
+        "id": "cmx3nnnf5000208lehl3w8b3s",
         "title": "Lab 2.3 Contain the Attack"
       },
       "lab-3.1": {
-        "id": "cmwvgk6ue000002o02wwx64kf",
+        "id": "cmx3npzgh000m02nyhn4i2sx3",
         "title": "Lab 3.1 Start the Remediate Task"
       },
       "lab-3.2": {
-        "id": "cmwvgoibe000808kzdo5hbtaw",
+        "id": "cmx3nu4v4000002mf437aecdp",
         "title": "Lab 3.2 Patch as the Wrong Role"
       },
       "lab-3.3": {
-        "id": "cmwvgsah3000009l84pus1j4d",
+        "id": "cmx3nxtks000202ms7h7o5qav",
         "title": "Lab 3.3 Patch as the Right Role"
       },
       "lab-3.4": {
-        "id": "cmwvgxxkt000102mhfsn7dcou",
+        "id": "cmx3o1s2n00a208l2e148affl",
         "title": "Lab 3.4 Record the Runs and End the Task"
       },
       "lab-4.1": {
-        "id": "cmwvgzqwn000202rtcayc9irq",
+        "id": "cmx3o3q09000502m49avbc06p",
         "title": "Lab 4.1 Start the Review Task"
       },
       "lab-4.2": {
-        "id": "cmwvh1do2000002oy8v37f6g0",
+        "id": "cmx3o5f4v000102lp160n6vej",
         "title": "Lab 4.2 Find the Denied Run"
       },
       "lab-4.3": {
-        "id": "cmwvh8apb000002mzckcd8r81",
-        "title": "Lab 4.3 Read the Policy Decision"
+        "id": "cmx3o724f000d02qp07vi0urm",
+        "title": "Lab 4.3 Read the Decision"
       },
       "lab-4.4": {
-        "id": "cmwvh9tvl000c02mzfd82ekn5",
+        "id": "cmx3oayq1000a02nt7v30d9op",
         "title": "Lab 4.4 Review the Controls"
       },
       "lab-4.5": {
-        "id": "cmwwjcz8l000h02nw92mi0koe",
+        "id": "cmx3ocvcf000002rg5zm571jh",
         "title": "Lab 4.5 End the Review Task"
       },
       "lab-5.1": {
-        "id": "cmwwjesfc000308l67ot5c2rv",
+        "id": "cmx3oewmx00b402lnc6gjhs0m",
         "title": "Lab 5.1 Start the Approval Task"
       },
       "lab-5.2": {
-        "id": "cmwwjgpgo000002mogkh0glg5",
+        "id": "cmx3oiwa3000302p16u8ygt48",
         "title": "Lab 5.2 Sign In as the Change Approver"
       },
       "lab-5.3": {
-        "id": "cmwwk17j8000609i94s8tbn6t",
+        "id": "cmx3olu2x000002l1du910zuv",
         "title": "Lab 5.3 Approve the Normal Change"
       },
       "lab-5.4": {
-        "id": "cmwwkhkcp000202p1ayh4ba52",
+        "id": "cmx3oqyya000i02nucjp85ydn",
         "title": "Lab 5.4 Confirm the Change in Splunk SOAR"
       },
       "lab-6.1": {
-        "id": "cmwwkjtx9000408jrc3pibhqg",
+        "id": "cmx3otd6v000008jtc3vp6kd6",
         "title": "Lab 6.1 Confirm Every Server Has a Verified Fix"
       },
       "lab-6.2": {
-        "id": "cmwwkkv9u000302p51gpjggbs",
+        "id": "cmx3oy6eh000402mib0nk12wf",
         "title": "Lab 6.2 Try the Attack Again"
       },
       "lab-6.3": {
-        "id": "cmwwkqs5u000y02me8y8ugiyj",
-        "title": "Lab 6.3 Optional: Replay the Change Chain"
+        "id": "cmx3p2qdl000302mq3mq596lb",
+        "title": "Lab 6.3 Replay the Change Chain"
       }
     },
     "labs": {
