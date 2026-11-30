@@ -70,7 +70,7 @@ Owner, Status, Urgency, Sensitivity and Disposition — The investigation's tria
 
 ![Security Assistant](/images/image-671.png)
 
-Click on the **Security Assistant** orb at the right edge of the page.
+Click on the **Security Assistant** sparkle icon at the right edge of the page.
 
 ![Planning prompt](/images/image-672.png)
 
@@ -122,7 +122,7 @@ Click on **Start**.
 
 The block runs through Splunk SOAR. PseudoCo Perimeter Firewall is a synthetic application that stands in for a perimeter firewall such as Cisco Secure Firewall.
 
-Click on the **Security Assistant** orb at the right edge of the page.
+Click on the **Security Assistant** sparkle icon at the right edge of the page.
 
 ![Block prompt](/images/image-766.png)
 

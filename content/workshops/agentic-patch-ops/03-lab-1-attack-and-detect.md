@@ -130,7 +130,7 @@ Click on **Change Chain** in the left navigation.
 
 ![Change Chain](/images/image-660.png)
 
-Change Chain replays one remediation end to end: type a finding, change or investigation ID, and it lists every event in order. There is nothing to replay yet; Lab 6.3 replays this incident.
+Change Chain replays one remediation end to end: type a finding, change or investigation ID, and it lists every event in order. With no ID typed, it shows the latest remediation in the time range, often an earlier rehearsal. Lab 6.3 replays this incident.
 
 ### Lab 1.3 Find the Finding in Enterprise Security
 

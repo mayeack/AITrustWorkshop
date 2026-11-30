@@ -56,6 +56,8 @@ Description — How to run the action and what happens: the operator's role come
 
 Respond — The **patch servers - PatchBot** action and a Splunk search of PatchBot's runs for this CVE. The plan carries the fix itself, not only the instruction.
 
+Click on the **Security Assistant** sparkle icon at the right edge of the page.
+
 ### Lab 3.2 Patch as the Wrong Role
 
 {{< tour "lab-3.2" >}}
