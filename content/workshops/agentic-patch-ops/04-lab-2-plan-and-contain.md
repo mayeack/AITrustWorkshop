@@ -169,7 +169,7 @@ Lab 2 turns a finding into a response plan that humans and the AI work through t
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — AI-Planned Response.** The assistant turns a finding into a patch plan the analyst approves in minutes, while the steps only a human can take stay with a human and are recorded.
+**Executive outcome — AI-Planned Response.** The assistant turns a finding into a response plan the analyst approves in minutes, while the steps only a human can take stay with a human and are recorded.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->

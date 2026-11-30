@@ -55,7 +55,7 @@ PatchBot and the Change Board are synthetic applications built for the workshop,
 
 **Exploitation Seen Early** — The SOC sees a known-exploited vulnerability in use as it happens, with the AI SOC analyst's triage attached.
 
-**AI-Planned Response** — The assistant turns a finding into a patch plan the analyst approves in minutes, while the steps only a human can take stay with a human.
+**AI-Planned Response** — The assistant turns a finding into a response plan the analyst approves in minutes, while the steps only a human can take stay with a human.
 
 **Trusted Agents** — Every action the agent takes uses vetted tools, runs for a verified human and passes a policy check first.
 

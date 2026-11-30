@@ -24,7 +24,7 @@ weight      = 70
 | **Outcome** | **What it means** | **Grounded in** |
 | --- | --- | --- |
 | **Exploitation Seen Early** | The SOC sees a known-exploited CVE in use, with the AI analyst's triage attached. | Splunk Enterprise Security, AI SOC analyst |
-| **AI-Planned Response** | The assistant turns a finding into a patch plan the analyst approves in minutes. | Splunk Enterprise Security, Security Assistant |
+| **AI-Planned Response** | The assistant turns a finding into a response plan the analyst approves in minutes. | Splunk Enterprise Security, Security Assistant |
 | **Trusted Agents** | A verified operator, a policy check on every call, and only vetted tools. | Cisco Duo, Splunk Agent Observability Controls, Cisco AI Defense MCP Scanner |
 | **Governed Automation** | One action hands the work to an agent; production still waits for a human. | Splunk SOAR, Change Board |
 | **Closed-Loop Proof** | The investigation resolves from verified fixes, and the plan records every step and the time to remediate. | Splunk Enterprise Security, the Agentic Patch Ops app |
