@@ -122,6 +122,10 @@ Click on **Start**.
 
 The block runs through Splunk SOAR. PseudoCo Perimeter Firewall is a synthetic application that stands in for a perimeter firewall such as Cisco Secure Firewall.
 
+Click on the **Security Assistant** orb at the right edge of the page.
+
+![Block prompt](/images/image-766.png)
+
 In the Security Assistant, type the example prompt, replacing INVESTIGATION-ID with your investigation's ID, and press Enter.
 
 **Example prompt:** Using Perimeter Firewall, block ip 203.0.113.66. Reason: INVESTIGATION-ID contain the source address
