@@ -21,7 +21,7 @@ aliases     = ["/workshops/agentic-patch-ops/05-lab-3-patch/", "/workshops/agent
 <!-- persona:end -->
 
 {{% notice style="info" title="Objective" icon="target" %}}
-Start the plan's Remediate task, ask the Security Assistant to run PatchBot's patch servers action through Splunk SOAR, first for ravi.patel, whose role doesn't cover the servers, and then for dana.lee, whose role does, and record the runs on the task.
+Start the plan's Remediate task, ask the Security Assistant to run PatchBot's patch servers action through Splunk SOAR, first for ravi.patel and then for dana.lee, see the controls let the agent complete only what the human who initiated it has the authority to execute, and record the runs on the task.
 {{% /notice %}}
 
 ## Background
