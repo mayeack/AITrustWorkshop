@@ -10,7 +10,7 @@ aliases     = ["/workshops/agentic-patch-ops/07-lab-5-close-the-loop/"]
 
 **Pillar:** Close<br>
 **Tool:** Splunk Enterprise Security, the Agentic Patch Ops app in Splunk<br>
-**Outcome:** Closed-Loop Proof
+**Outcome:** Auditable Agentic Ops
 
 <!-- persona:start -->
 
@@ -193,7 +193,7 @@ Lab 7 closes the loop with evidence: the fix is verified, the attack fails, and 
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — Closed-Loop Proof.** The investigation resolves from verified fixes, not from someone's say-so, and the plan records every step and how long it took, for the SOC and the auditors.
+**Executive outcome — Auditable Agentic Ops.** Every agent action, approval and fix is on the record, and the investigation resolves from verified fixes, not from someone's say-so, with every step and how long it took, for the SOC and the auditors.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->

@@ -23,10 +23,10 @@ weight      = 70
 
 | **Outcome** | **What it means** | **Grounded in** |
 | --- | --- | --- |
-| **Exploitation Seen Early** | The SOC sees a known-exploited CVE in use, with the Agentic SOC's triage attached. | Splunk Enterprise Security, Agentic SOC |
+| **Exploit Detected** | Splunk Enterprise Security detects the exploited server and its known-exploited CVE, with the Agentic SOC's triage attached. | Splunk Enterprise Security, Agentic SOC |
 | **AI-Planned Response** | The assistant turns a finding into a response plan the analyst approves in minutes. | Splunk Enterprise Security, Security Assistant |
 | **Trusted Agents** | A verified operator, a policy check on every call, and only vetted tools. | Cisco Duo, Splunk Agent Observability Controls, Cisco AI Defense MCP Scanner |
 | **Governed Automation** | One action hands the work to an agent; production still waits for a human. | Splunk SOAR, Change Board |
-| **Closed-Loop Proof** | The investigation resolves from verified fixes, and the plan records every step and the time to remediate. | Splunk Enterprise Security, the Agentic Patch Ops app |
+| **Auditable Agentic Ops** | Every agent action, approval and fix is on the record, and the investigation resolves from verified fixes, with the time to remediate. | Splunk Enterprise Security, the Agentic Patch Ops app |
 
 **What's next.** The question is no longer *whether* agents will patch production. It's whether you can prove, for every change they make, what was exploited, who it acted for, what was allowed, and who approved it.

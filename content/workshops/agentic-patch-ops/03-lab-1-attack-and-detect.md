@@ -10,7 +10,7 @@ aliases     = ["/workshops/agentic-patch-ops/03-lab-1-detect/"]
 
 **Pillar:** Detect<br>
 **Tool:** PseudoCo attack console, Splunk Enterprise Security, Agentic SOC, the Agentic Patch Ops app<br>
-**Outcome:** Exploitation Seen Early
+**Outcome:** Exploit Detected
 
 <!-- persona:start -->
 
@@ -227,7 +227,7 @@ Lab 1 turns a known vulnerability into a confirmed, triaged incident within minu
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — Exploitation Seen Early.** The SOC sees a known-exploited vulnerability in use as it happens, with the Agentic SOC's triage attached, instead of finding out from the next scan or the next breach.
+**Executive outcome — Exploit Detected.** Splunk Enterprise Security detects the exploited server and its known-exploited vulnerability as it happens, with the Agentic SOC's triage attached, so the SOC doesn't find out from the next scan or the next breach.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->
