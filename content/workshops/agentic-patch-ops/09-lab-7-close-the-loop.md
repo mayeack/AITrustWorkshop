@@ -9,7 +9,7 @@ aliases     = ["/workshops/agentic-patch-ops/07-lab-5-close-the-loop/"]
 {{< tour "lab-7" >}}
 
 **Pillar:** Close<br>
-**Tool:** Splunk Enterprise Security, the PatchBot app in Splunk<br>
+**Tool:** Splunk Enterprise Security, the Agentic Patch Ops app in Splunk<br>
 **Outcome:** Closed-Loop Proof
 
 <!-- persona:start -->
@@ -156,7 +156,7 @@ Exploited Vulnerability Response Plan — 100% completed: Contain, Remediate, Ve
 
 {{< tour "lab-7.4" >}}
 
-Go back to the PatchBot app's tab in Splunk.
+Go back to the Agentic Patch Ops app's tab in Splunk.
 
 #### 7.4.1 Open the Change Chain
 

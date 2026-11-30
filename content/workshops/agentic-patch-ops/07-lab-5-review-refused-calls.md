@@ -9,7 +9,7 @@ aliases     = []
 {{< tour "lab-5" >}}
 
 **Pillar:** Vet<br>
-**Tool:** Cisco AI Defense MCP Scanner, PatchBot, the PatchBot app in Splunk<br>
+**Tool:** Cisco AI Defense MCP Scanner, PatchBot, the Agentic Patch Ops app in Splunk<br>
 **Outcome:** Trusted Agents
 
 <!-- persona:start -->
@@ -122,11 +122,11 @@ Refusal — PatchBot names the server, the flagged tool and the threat. Nobody h
 
 {{< tour "lab-5.4" >}}
 
-Go back to the PatchBot app's tab in Splunk.
+Go back to the Agentic Patch Ops app's tab in Splunk.
 
 #### 5.4.1 Open Agent Tool Calls
 
-![PatchBot app](/images/image-720.png)
+![Agentic Patch Ops app](/images/image-720.png)
 
 Click on **Agent Tool Calls** in the left navigation.
 

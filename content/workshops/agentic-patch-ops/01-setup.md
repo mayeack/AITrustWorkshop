@@ -20,7 +20,7 @@ All lab work happens in your web browser; there is nothing to install. Before yo
 | **PatchBot** | The synthetic patching agent's own pages, at `/patchbot-ui` on your PseudoCo Assistant address: its MCP servers and its activity | Labs 5 and 6 |
 | **Change Board** | The synthetic change board where a person approves or rejects production changes, at `/change-board-ui` on your PseudoCo Assistant address | Lab 6 |
 | **Splunk Observability Cloud** | Splunk Agent Observability: every PatchBot run as a trace, and the Controls that judge each tool call | Lab 4 |
-| **Splunk** | The PatchBot app's dashboards, including the Change Chain | Labs 1, 5 and 7 |
+| **Splunk** | The Agentic Patch Ops app's dashboards, including the Change Chain | Labs 1, 5 and 7 |
 
 ## People in the Labs
 

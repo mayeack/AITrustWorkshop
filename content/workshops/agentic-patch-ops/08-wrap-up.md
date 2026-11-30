@@ -7,7 +7,7 @@ weight      = 70
 
 ## What You Did
 
-- **Lab 1 — Attack and Detect.** You exploited CVE-2021-41773 on an internet-facing web server and toured the PatchBot dashboards while Splunk Enterprise Security raised one finding and the AI SOC analyst triaged it, with its justification, tools and evidence.
+- **Lab 1 — Attack and Detect.** You exploited CVE-2021-41773 on an internet-facing web server and toured the Agentic Patch Ops dashboards while Splunk Enterprise Security raised one finding and the AI SOC analyst triaged it, with its justification, tools and evidence.
 - **Lab 2 — Plan and Contain.** You started the investigation and its Exploited Vulnerability Response Plan, asked the Security Assistant how to respond, and started, recorded and ended the two Contain tasks.
 - **Lab 3 — Remediate Through SOAR, with Identity.** The Security Assistant ran PatchBot's patch action through Splunk SOAR, with your approval. For ravi.patel, Splunk Agent Observability Controls denied every change outside the Windows Patch Operator role. For dana.lee, PatchBot patched development and staging under a pre-approved standard change and opened a normal change for production, and you recorded it on the task.
 - **Lab 4 — Review Denied Calls in Agent Observability.** You followed ravi.patel's denied run to the control span that stopped it and the Controls the security team owns.
@@ -27,6 +27,6 @@ weight      = 70
 | **AI-Planned Response** | The assistant turns a finding into a patch plan the analyst approves in minutes. | Splunk Enterprise Security, Security Assistant |
 | **Trusted Agents** | A verified operator, a policy check on every call, and only vetted tools. | Cisco Duo, Splunk Agent Observability Controls, Cisco AI Defense MCP Scanner |
 | **Governed Automation** | One action hands the work to an agent; production still waits for a person. | Splunk SOAR, Change Board |
-| **Closed-Loop Proof** | The investigation resolves from verified fixes, and the plan records every step and the time to remediate. | Splunk Enterprise Security, the PatchBot app |
+| **Closed-Loop Proof** | The investigation resolves from verified fixes, and the plan records every step and the time to remediate. | Splunk Enterprise Security, the Agentic Patch Ops app |
 
 **What's next.** The question is no longer *whether* agents will patch production. It's whether you can prove, for every change they make, what was exploited, who it acted for, what was allowed, and who approved it.

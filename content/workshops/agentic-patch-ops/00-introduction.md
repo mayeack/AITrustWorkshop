@@ -43,7 +43,7 @@ PatchBot and the Change Board are synthetic applications built for the workshop,
 
 | Lab | What you do | What it proves | Time |
 | --- | --- | --- | --- |
-| **Lab 1 — Attack and Detect** | Launch the exploit from the attack console, tour the PatchBot dashboards while the finding arrives, then open the finding and the AI SOC analyst's triage | The SOC sees a known-exploited CVE in use, already triaged | 25 min |
+| **Lab 1 — Attack and Detect** | Launch the exploit from the attack console, tour the Agentic Patch Ops dashboards while the finding arrives, then open the finding and the AI SOC analyst's triage | The SOC sees a known-exploited CVE in use, already triaged | 25 min |
 | **Lab 2 — Plan and Contain** | Start the investigation, ask the Security Assistant how to respond, and complete the plan's Contain tasks | A finding becomes a plan that people and AI work through in order | 15 min |
 | **Lab 3 — Remediate Through SOAR, with Identity** | Run PatchBot's patch action through Splunk SOAR for the wrong role, then the right one, and record the runs | The agent acts for a verified person and can't exceed that person's role | 20 min |
 | **Lab 4 — Review Denied Calls in Agent Observability** | Follow the denied run to the Control that stopped it | Every call passes a policy the security team owns, and every denial is on the record | 10 min |
