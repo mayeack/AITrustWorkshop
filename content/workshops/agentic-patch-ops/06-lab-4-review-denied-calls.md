@@ -130,6 +130,18 @@ The other Controls — Viewer, production approval, change scope, change window,
 
 Step types, Stages and Execution — Tool, PRE and Server: every Control is judged on the server before the tool call runs. If Agent Observability can't answer, PatchBot refuses the call.
 
+Click on **deny-patch-outside-role-os**.
+
+![Control definition](/images/image-760.png)
+
+The Control opens on its own definition, in the editor the security team uses. Read it; leave it unchanged.
+
+Description — PatchBot patches, or opens changes for, only the operating system the initiator's role covers. The rule in plain words, next to the logic that enforces it.
+
+Stages, Action and Step names — PRE, Deny, and the apply_patch and create_change tools: the decision is made before PatchBot can patch a server or open a change.
+
+Control expression — Lists matched against context.initiator_role, the role Cisco Duo gave the human PatchBot acts for. The agent can't widen it.
+
 ### Lab 4.5 End the Review Task
 
 {{< tour "lab-4.5" >}}

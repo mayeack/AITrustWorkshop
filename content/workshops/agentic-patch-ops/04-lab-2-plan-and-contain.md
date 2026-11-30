@@ -28,7 +28,7 @@ Start an investigation from the finding, read the response plan it brings, ask t
 
 An investigation in Splunk Enterprise Security brings its response plan with it: the investigation type attaches it automatically. The Exploited Vulnerability Response Plan has four phases, Contain, Remediate, Verify and Close, with two tasks each. Some tasks run a search, some run a Splunk SOAR action, and some are for a human. The labs work through the tasks in order, starting and ending each one.
 
-The Security Assistant reads the investigation, its findings and its notes, and answers in plain language: its guidance is the AI-planned response. It also follows the plan: it won't start patching until the manual containment task is done and recorded.
+The Security Assistant reads the investigation, its findings and its notes, and answers in plain language: its guidance is the AI-planned response. It also follows the plan: it won't start patching until the containment tasks are done.
 
 ## Labs
 
@@ -110,11 +110,9 @@ A human confirms the attack's scope outside the lab: which servers the address r
 
 Click on **End**.
 
-#### 2.3.2 Record the Block
-
 ![Block task](/images/image-676.png)
 
-Click on **Block the source address by hand**.
+Click on **Block the source address**.
 
 ![Block task opened](/images/image-677.png)
 
@@ -122,17 +120,25 @@ Click on **Start**.
 
 ![Block task in progress](/images/image-678.png)
 
-A human blocks the address at the perimeter outside the lab; here you record the block in the task's notes.
+The block runs through Splunk SOAR. PseudoCo Perimeter Firewall is a synthetic application that stands in for a perimeter firewall such as Cisco Secure Firewall.
 
-Click in the **Notes** box and type where the address was blocked, by whom and when.
+In the Security Assistant, type the example prompt, replacing INVESTIGATION-ID with your investigation's ID, and press Enter.
 
-**Example note:** Blocked 203.0.113.66 at the perimeter firewall. Blocked by the on-call SOC analyst at the time of this note.
+**Example prompt:** Using Perimeter Firewall, block ip 203.0.113.66. Reason: INVESTIGATION-ID contain the source address
 
-![Block note](/images/image-679.png)
+#### 2.3.2 Block the Address Through SOAR
 
-Click on **Save**.
+![Block action card](/images/image-758.png)
 
-![Block note saved](/images/image-680.png)
+The Security Assistant prepares the Splunk SOAR action and stops for your approval: nothing runs until a human reviews it.
+
+Perimeter Firewall - block ip — The action card: the address to block and this investigation, with Run action and Cancel. A human approves every containment action.
+
+Click on **Run action**.
+
+![Block action result](/images/image-759.png)
+
+The run blocked 203.0.113.66 at the perimeter. From now on the firewall drops its connections before they reach PseudoCo's web servers, and Splunk records the rule and every dropped connection.
 
 Click on **End**.
 
@@ -141,7 +147,7 @@ Click on **End**.
 Contain is complete: both tasks show a check mark and their owner.
 
 {{% notice note %}}
-The Security Assistant checks the Contain tasks before it starts patching: if the block task isn't ended with its note, it refuses to run the patch action.
+The Security Assistant checks the Contain tasks before it starts patching: if the block task isn't ended, it refuses to run the patch action.
 {{% /notice %}}
 
 ## Outcome
@@ -152,12 +158,12 @@ Lab 2 starts the investigation with its response plan, gets the Security Assista
 
 **Ask** — The Security Assistant reads the investigation and recommends the response, in the plan's order.
 
-**Contain** — Containment stays a human's job, started, recorded and ended as tasks.
+**Contain** — Containment runs through Splunk SOAR: a human approves the block, and the firewall's rule is on the record.
 
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — AI-Planned Response.** The Security Assistant reads the investigation and recommends how to respond, in minutes, while the steps only a human can take stay with a human and are recorded.
+**Executive outcome — AI-Planned Response.** The Security Assistant reads the investigation and recommends how to respond, in minutes, and the containment it recommends runs through Splunk SOAR with a human's approval.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->

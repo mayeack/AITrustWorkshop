@@ -106,6 +106,10 @@ Type the note and click on **Approve**.
 
 ![Nothing awaiting approval](/images/image-732.png)
 
+Nothing is awaiting approval any more. Click on **All**.
+
+![Change approved](/images/image-761.png)
+
 The normal change is approved and waits for Splunk SOAR to apply it: the approval only records the decision.
 
 ### Lab 5.4 Confirm the Change in Splunk SOAR
@@ -140,11 +144,27 @@ Click on the **Response** tab.
 
 ![Approval task in progress](/images/image-738.png)
 
-Under **Respond**, click on the run button to the left of **apply change - PatchBot**. Type the same change ID in **change_id**, click on **Run action**, then **View results**.
+Under **Respond**, click on the run button to the left of **apply change - PatchBot**.
+
+![Apply change action](/images/image-762.png)
+
+Type the same change ID in **change_id** and click on **Run action**.
+
+![Apply change completed](/images/image-763.png)
+
+Click on **View results**.
+
+![Apply change result](/images/image-764.png)
 
 Splunk SOAR has PatchBot patch both production servers under the approved change, each call judged by the Controls, and the change closes.
 
-Click on the **Response** tab, then on **End**.
+Result — Run as the change's requester, a Linux Patch Operator: both production servers patched and verified, and the change closed. The approval came from a human; the patch came through Splunk SOAR.
+
+Click on the **Response** tab.
+
+![Approval task applied](/images/image-765.png)
+
+Click on **End**.
 
 ![Approval task ended](/images/image-739.png)
 

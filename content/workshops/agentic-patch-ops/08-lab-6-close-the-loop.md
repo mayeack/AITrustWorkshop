@@ -86,7 +86,7 @@ Click on **Launch the exploit**.
 
 ![Exploit refused](/images/image-744.png)
 
-The same exploit now fails: the patched server answers Forbidden and Bad Request, with no file read and no command run.
+The same exploit now fails. The perimeter firewall drops 203.0.113.66, so the attacker retries from a new address, and the patched server answers Forbidden and Bad Request, with no file read and no command run.
 
 Now switch sides — Splunk still sees the attempts, and raises no new active-exploitation finding: the detection fires only when an exploit succeeds against a server that is still reported vulnerable.
 

@@ -143,7 +143,7 @@ Connector report — The development and staging servers patched and verified un
 Approved parameters — The same request with dana.lee as the operator, and its SOAR action run ID.
 
 {{% notice note %}}
-If the assistant answers that containment isn't verified instead of preparing the action, check that both Contain tasks are ended and the block task has its note, then send the prompt again.
+If the assistant answers that containment isn't verified instead of preparing the action, check that both Contain tasks are ended and the block ip run succeeded, then send the prompt again.
 {{% /notice %}}
 
 Click on the **Automation** tab.
