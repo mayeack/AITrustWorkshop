@@ -1,6 +1,6 @@
 +++
 title       = "Lab 1 — Attack and Detect"
-description = "Launch a known exploit against a PseudoCo web server, tour the Agentic Patch Ops dashboards while Splunk Enterprise Security raises the finding, and read the Agentic SOC's triage."
+description = "Launch a known exploit against a PseudoCo web server, tour the dashboards in Splunk Core while Splunk Enterprise Security raises the finding, and read the Agentic SOC's triage."
 duration    = "25 min"
 weight      = 30
 aliases     = ["/workshops/agentic-patch-ops/03-lab-1-detect/"]
@@ -9,7 +9,7 @@ aliases     = ["/workshops/agentic-patch-ops/03-lab-1-detect/"]
 {{< tour "lab-1" >}}
 
 **Pillar:** Detect<br>
-**Tool:** PseudoCo attack console, Splunk Enterprise Security, Agentic SOC, the Agentic Patch Ops app<br>
+**Tool:** PseudoCo attack console, Splunk Enterprise Security, Agentic SOC, Splunk Core<br>
 **Outcome:** Exploit Detected
 
 <!-- persona:start -->
@@ -21,14 +21,14 @@ aliases     = ["/workshops/agentic-patch-ops/03-lab-1-detect/"]
 <!-- persona:end -->
 
 {{% notice style="info" title="Objective" icon="target" %}}
-Launch a known exploit against a PseudoCo web server from the attack console, tour the Agentic Patch Ops app's dashboards in Splunk while the finding arrives, then find the finding Splunk Enterprise Security raises and read the Agentic SOC's triage.
+Launch a known exploit against a PseudoCo web server from the attack console, tour the dashboards in Splunk Core while the finding arrives, then find the finding Splunk Enterprise Security raises and read the Agentic SOC's triage.
 {{% /notice %}}
 
 ## Background
 
 CVE-2021-41773 is a path-traversal flaw in Apache HTTP Server 2.4.49, listed in the CISA Known Exploited Vulnerabilities catalog. An attacker who reaches a vulnerable server can read files outside the web root and, where CGI is enabled, run commands.
 
-PseudoCo's vulnerability scanner already reports the CVE on four web servers. In this lab you play the attacker against one of them. Splunk Enterprise Security joins the attack traffic with the vulnerability inventory and raises one finding for the active exploitation, and the Agentic SOC triages it before an analyst opens it. While that happens, you tour the dashboards the Agentic Patch Ops app builds from PatchBot's events in Splunk.
+PseudoCo's vulnerability scanner already reports the CVE on four web servers. In this lab you play the attacker against one of them. Splunk Enterprise Security joins the attack traffic with the vulnerability inventory and raises one finding for the active exploitation, and the Agentic SOC triages it before an analyst opens it. While that happens, you tour the dashboards Splunk Core builds from PatchBot's events.
 
 ## Labs
 
@@ -59,7 +59,7 @@ Now switch sides — Every request reaches Splunk as a web event, beside the vul
 {{< tour "lab-1.2" >}}
 
 {{% notice note %}}
-Splunk raises the finding within a few minutes, and the Agentic SOC can take up to ten more to triage it. Tour the Agentic Patch Ops app while you wait.
+Splunk raises the finding within a few minutes, and the Agentic SOC can take up to ten more to triage it. Tour the dashboards in Splunk Core while you wait.
 {{% /notice %}}
 
 Open Splunk in a new browser tab.
@@ -72,7 +72,7 @@ In the **Apps** panel, type **Agentic Patch Ops** in the search box and click on
 
 ![Agentic Patch Ops app](/images/image-655.png)
 
-The Agentic Patch Ops app turns what PatchBot, the patching agent in these labs, sends to Splunk into dashboards.
+Splunk Core turns what PatchBot, the patching agent in these labs, sends to it into dashboards.
 
 Cards — One per dashboard, each with its count for the last 24 hours. The counts include earlier activity in your environment, and the labs add to them.
 
@@ -136,7 +136,7 @@ Change Chain replays one remediation end to end: type a finding, change or inves
 
 {{< tour "lab-1.3" >}}
 
-Open Splunk in another new browser tab, and keep the Agentic Patch Ops app's tab open for later labs.
+Open Splunk in another new browser tab, and keep the Splunk Core dashboards tab open for later labs.
 
 #### 1.3.1 Open Enterprise Security
 

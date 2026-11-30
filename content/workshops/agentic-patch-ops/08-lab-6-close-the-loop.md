@@ -9,7 +9,7 @@ aliases     = ["/workshops/agentic-patch-ops/07-lab-5-close-the-loop/", "/worksh
 {{< tour "lab-6" >}}
 
 **Pillar:** Close<br>
-**Tool:** Splunk Enterprise Security, the Agentic Patch Ops app in Splunk<br>
+**Tool:** Splunk Enterprise Security, Splunk Core<br>
 **Outcome:** Auditable Agentic Ops
 
 <!-- persona:start -->
@@ -94,7 +94,7 @@ Now switch sides — Splunk still sees the attempts, and raises no new active-ex
 
 {{< tour "lab-6.3" >}}
 
-Go back to the Agentic Patch Ops app's tab in Splunk.
+Go back to the Splunk Core dashboards tab.
 
 #### 6.3.1 Open the Change Chain
 

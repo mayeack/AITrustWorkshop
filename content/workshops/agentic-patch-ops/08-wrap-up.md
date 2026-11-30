@@ -7,7 +7,7 @@ weight      = 70
 
 ## What You Did
 
-- **Lab 1 — Attack and Detect.** You exploited CVE-2021-41773 on an internet-facing web server and toured the Agentic Patch Ops dashboards while Splunk Enterprise Security raised one finding and the Agentic SOC triaged it, with its justification, tools and evidence.
+- **Lab 1 — Attack and Detect.** You exploited CVE-2021-41773 on an internet-facing web server and toured the dashboards in Splunk Core while Splunk Enterprise Security raised one finding and the Agentic SOC triaged it, with its justification, tools and evidence.
 - **Lab 2 — Plan and Contain.** You started the investigation and its Exploited Vulnerability Response Plan, asked the Security Assistant how to respond, and started, recorded and ended the two Contain tasks.
 - **Lab 3 — Remediate Through SOAR, with Identity.** The Security Assistant ran PatchBot's patch action through Splunk SOAR, with your approval. For ravi.patel, Splunk Agent Observability Controls denied every change outside the Windows Patch Operator role. For dana.lee, PatchBot patched development and staging under a standard change, applied automatically, and opened a normal change for production, and you recorded it on the task.
 - **Lab 4 — Review Denied Calls in Agent Observability.** You followed ravi.patel's denied run to the control span that stopped it and the Control the security team owns, and ended the review task.
