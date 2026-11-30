@@ -210,7 +210,7 @@ Lab 3 makes one request for two humans, and the controls let the agent complete 
 
 **Verified operator** — Cisco Duo's directory gives the operator's role on every call.
 
-**Policy on every call** — Splunk Agent Observability Controls deny a patch outside the operator's role before any tool runs.
+**Authority checked on every call** — Splunk Agent Observability Controls deny a patch outside the operator's role before any tool runs.
 
 **On the record** — The SOAR run record and the task's note show who the agent acted for and what it changed.
 

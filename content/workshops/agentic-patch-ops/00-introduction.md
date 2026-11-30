@@ -70,9 +70,9 @@ PatchBot and the Change Board are synthetic applications built for the workshop,
 | **Lab 1 — Attack and Detect** | Launch the exploit from the Attack Console, tour the dashboards in Splunk Core while the finding arrives, then open the finding and the Agentic SOC's triage | Splunk Enterprise Security detects the exploited server, already triaged | 25 min |
 | **Lab 2 — Plan and Contain** | Start the investigation, ask the Security Assistant how to respond, and complete the plan's Contain tasks | The Security Assistant recommends the response, and the investigation's response plan tracks who does what | 15 min |
 | **Lab 3 — Remediate Through SOAR, with Identity** | Run PatchBot's patch action through Splunk SOAR for two humans, see the controls let the agent complete only what the human who initiated it has the authority to execute, and record the runs | The agent acts for a verified human and never exceeds that human's authority | 20 min |
-| **Lab 4 — Review Denied Calls in Agent Observability** | Follow the denied run to the Control that stopped it, and end the review task | Every call passes a policy the security team owns, and every denial is on the record | 10 min |
+| **Lab 4 — Review Denied Calls in Agent Observability** | See how Agent Observability held the agent to the initiator's authority, and end the review task | Every call is checked against the initiator's authority before it runs, and every decision is on the record | 10 min |
 | **Lab 5 — Approve the Normal Change** | Sign in with Cisco Duo as the Change Approver and approve the normal change, then run Splunk SOAR's apply change | Standard changes are applied automatically; normal changes wait for approval, and Splunk SOAR applies them | 10 min |
-| **Lab 6 — Close the Loop** | See Splunk resolve the investigation, confirm every server's fix, and try the attack again | The fix is proven, and the whole response is on the record | 10 min |
+| **Lab 6 — Close the Loop** | See Splunk resolve the investigation, confirm every server's fix, try the attack again, and replay the Change Chain | The fix is proven, and the whole response is on the record | 10 min |
 
 ## Executive Outcomes
 

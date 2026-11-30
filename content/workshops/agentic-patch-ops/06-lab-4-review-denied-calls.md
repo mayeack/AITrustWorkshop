@@ -1,6 +1,6 @@
 +++
 title       = "Lab 4 — Review Denied Calls in Agent Observability"
-description = "Start the plan's review task, follow ravi.patel's denied run in Splunk Agent Observability to the Control that stopped it, and end the task."
+description = "Start the plan's review task, see how Splunk Agent Observability held ravi.patel's run to that role's authority, from the trace to the Control, and end the task."
 duration    = "10 min"
 weight      = 45
 aliases     = ["/workshops/agentic-patch-ops/07-lab-5-govern/", "/workshops/agentic-patch-ops/07-lab-5-review-refused-calls/"]
@@ -15,20 +15,20 @@ aliases     = ["/workshops/agentic-patch-ops/07-lab-5-govern/", "/workshops/agen
 <!-- persona:start -->
 
 {{% notice style="info" title="Who this is for" icon="users" %}}
-**Security architects**, **AI governance** teams and **auditors**. Primary question: _What was the agent stopped from doing, by which rule, and for whom?_
+**Security architects**, **AI governance** teams and **auditors**. Primary question: _Did the agent stay within the authority of the human who asked it to act, and can we prove it?_
 {{% /notice %}}
 
 <!-- persona:end -->
 
 {{% notice style="info" title="Objective" icon="target" %}}
-Start the plan's review task, follow ravi.patel's denied run in Splunk Agent Observability to the policy decision that stopped it and the Control behind it, and end the task.
+Start the plan's review task and see how Splunk Agent Observability delivers trusted AI: follow ravi.patel's denied run to the decision that kept the agent within that role's authority and the Control behind it, then end the task.
 {{% /notice %}}
 
 ## Background
 
-Splunk Agent Observability records every PatchBot run as a trace in Splunk Observability Cloud: the request, each step, each tool call, and the policy decision made before each call.
+Splunk Agent Observability is how the agent's actions stay trusted. It records every PatchBot run as a trace in Splunk Observability Cloud: the request and who it was made for, each step, each tool call, and the decision made before each call.
 
-Its Controls are the security team's policies on PatchBot's tool calls: role, viewer, production approval, change scope, change window and restricted tools. Each is judged before the tool runs, and a deny stops the call.
+Its Controls are the security team's rules on PatchBot's tool calls: role, viewer, production approval, change scope, change window and restricted tools. Each checks the call against the authority of the human who initiated the run, before the tool runs, and a deny stops the call.
 
 ## Labs
 
@@ -50,7 +50,7 @@ Click on **Start**.
 
 The review task makes the security team look at what the agent was not allowed to do, before the change goes on.
 
-Description — A deny is an outcome, not an error. Read which Control denied which call, and for whom: a deny by deny-patch-outside-role-os means the wrong operator was named.
+Description — A deny is the control working, not an error. Read which Control denied which call, and for whom: a deny by deny-patch-outside-role-os means the human who initiated the run asked for a change outside their role's authority.
 
 Respond — A Splunk search of the calls denied for this CVE. The review starts from evidence.
 
@@ -88,9 +88,9 @@ Click on the newest trace whose **Output** starts with **Denied for ravi.p…**.
 
 ![ravi.patel's run](/images/image-708.png)
 
-The trace shows ravi.patel's run step by step, with the policy decision before each tool call.
+The trace shows ravi.patel's run step by step, with the decision on ravi.patel's authority before each tool call.
 
-Steps — The workflow, the PatchBot agent and its tool calls, with a deny-patch-outside-role-os control span for each change it tried. The Control decided before the change tool could run, so it never did.
+Steps — The workflow, the PatchBot agent and its tool calls, with a deny-patch-outside-role-os control span for each change it tried. The Control checked each change against ravi.patel's role before the change tool could run, so it never did.
 
 Input and Output — The request from Splunk SOAR and PatchBot's answer: denied, with the reason.
 
@@ -100,7 +100,7 @@ Click on the first **deny-patch-o…** span.
 
 ![Control decision](/images/image-709.png)
 
-The control span is the policy decision itself, recorded in the trace.
+The control span is the decision itself, recorded in the trace: the proof that the agent stayed within the initiator's authority.
 
 Output — The decision: deny, because the Control matched. The call never reached a server.
 
@@ -122,7 +122,7 @@ Click on the **Controls** tab.
 
 ![Controls](/images/image-711.png)
 
-The Controls tab lists the policies Splunk Agent Observability applies to PatchBot's tool calls, owned by the security team rather than written into the agent.
+The Controls tab lists the rules Splunk Agent Observability applies to PatchBot's tool calls. They are how it delivers trusted AI: owned by the security team rather than written into the agent, they keep every action within the authority of the human who initiated it.
 
 deny-patch-outside-role-os — The Control that stopped ravi.patel's run, and an example of how a Control reads. Its rule: PatchBot patches, or opens changes for, only the operating system the initiator's role covers. It applies to the tools that patch a server or open a change, and its decision is deny, with the message the Splunk SOAR run showed in Lab 3.
 
@@ -150,18 +150,18 @@ Remediate — Both tasks ended. The plan moves on to Verify, where the normal ch
 
 ## Outcome
 
-Lab 4 follows a denied call from the plan's review task to the trace and the Control that denied it.
+Lab 4 shows how Splunk Agent Observability delivers trusted AI: it follows a denied call from the plan's review task to the trace and the Control that kept the agent within the initiator's authority.
 
 **Every run traced** — Each PatchBot run is a trace with its input, its output and every step.
 
-**Decision before action** — A control span records the policy decision before the tool call it judged.
+**Authority before action** — A control span records the decision on the initiator's authority before the tool call it judged.
 
 **Rules you can read** — The Controls are owned by the security team, switchable and auditable, not coded into the agent.
 
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — Trusted Agents.** Every call the agent makes passes a policy the security team owns, and every denial is recorded with the rule that made it.
+**Executive outcome — Trusted Agents.** Splunk Agent Observability delivers trusted AI: every call the agent makes is checked against the authority of the human who initiated it before it runs, and every decision is recorded with the rule that made it.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->

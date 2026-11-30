@@ -1,6 +1,6 @@
 +++
 title       = "Lab 6 — Close the Loop"
-description = "See Splunk resolve the investigation from the verified fixes, confirm every server's fix and try the attack again."
+description = "See Splunk resolve the investigation from the verified fixes, confirm every server's fix, try the attack again and replay the Change Chain."
 duration    = "10 min"
 weight      = 60
 aliases     = ["/workshops/agentic-patch-ops/07-lab-5-close-the-loop/", "/workshops/agentic-patch-ops/09-lab-7-close-the-loop/"]
@@ -21,7 +21,7 @@ aliases     = ["/workshops/agentic-patch-ops/07-lab-5-close-the-loop/", "/worksh
 <!-- persona:end -->
 
 {{% notice style="info" title="Objective" icon="target" %}}
-See Splunk resolve the investigation from the verified fixes, confirm every server's fix, and try the attack again.
+See Splunk resolve the investigation from the verified fixes, confirm every server's fix, try the attack again, and replay the Change Chain.
 {{% /notice %}}
 
 ## Background
@@ -90,7 +90,7 @@ The same exploit now fails: the patched server answers Forbidden and Bad Request
 
 Now switch sides — Splunk still sees the attempts, and raises no new active-exploitation finding: the detection fires only when an exploit succeeds against a server that is still reported vulnerable.
 
-### Lab 6.3 Optional: Replay the Change Chain
+### Lab 6.3 Replay the Change Chain
 
 {{< tour "lab-6.3" >}}
 
