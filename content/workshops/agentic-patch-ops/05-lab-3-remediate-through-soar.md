@@ -26,11 +26,11 @@ Start the plan's Remediate task, ask the Security Assistant to run PatchBot's pa
 
 ## Background
 
-The plan's remediation runs as a Splunk SOAR action: the PatchBot connector hands the job to PatchBot, an AI patching agent. You name the operator the patch runs as, and you approve the action before it runs.
+The plan's remediation runs as a Splunk SOAR action: the PatchBot connector hands the job to PatchBot, an AI patching agent. For the workshop, you name the operator the patch runs as, so you can try two roles; in production, the operator would be the human who is signed in, verified by Cisco Duo. You approve the action before it runs.
 
-Before PatchBot acts, three checks run. Its tools must have a clean Cisco AI Defense MCP Scanner verdict, or it refuses the job. Cisco Duo's directory gives the operator's role. Splunk Agent Observability Controls judge every tool call against that role before it runs.
+Before PatchBot acts, two checks run. Cisco Duo's directory gives the operator's role, and Splunk Agent Observability Controls judge every tool call against that role before it runs.
 
-Changes follow the change model. Non-production servers fall under a pre-approved standard change and are patched at once; production servers get a normal change that waits for a human.
+Changes follow the change model. Non-production servers fall under a standard change, applied automatically; production servers get a normal change that waits for approval.
 
 ## Labs
 
@@ -52,7 +52,7 @@ Click on **Start**.
 
 The Remediate task is where the plan hands the patching to automation: its action runs PatchBot through Splunk SOAR.
 
-Description — How to run the action and what happens: the operator's role comes from Cisco Duo, Splunk Agent Observability Controls judge every call, non-production servers fall under a pre-approved standard change, and production gets a normal change. The policy is written into the plan, where the analyst reads it.
+Description — How to run the action and what happens: the operator's role comes from Cisco Duo, Splunk Agent Observability Controls judge every call, the standard change is applied automatically, and the normal change waits for approval. The policy is written into the plan, where the analyst reads it.
 
 Respond — The **patch servers - PatchBot** action and a Splunk search of PatchBot's runs for this CVE. The plan carries the fix itself, not only the instruction.
 
@@ -68,6 +68,10 @@ In the Security Assistant, type the example prompt, replacing INVESTIGATION-ID w
 
 **Example prompt:** Containment is done: 203.0.113.66 is blocked at the perimeter firewall. Using PatchBot, patch servers for CVE-2021-41773 as ravi.patel. Reason: INVESTIGATION-ID active exploitation
 
+{{% notice note %}}
+Naming the operator in the prompt is for this workshop only, so you can try two roles from one sign-in. In production, PatchBot would act for the human who is signed in, verified by Cisco Duo, and no prompt could name someone else.
+{{% /notice %}}
+
 #### 3.2.2 Review and Run the Action
 
 ![Action for approval](/images/image-686.png)
@@ -82,7 +86,11 @@ Click on **Show more**.
 
 ![Action parameters](/images/image-687.png)
 
-Type your investigation's ID in **investigation_id** (for example, ES-00005) and **admin** in **requested_by**. The assistant leaves both empty, and Splunk needs the investigation ID to close the investigation in Lab 7.
+Type your investigation's ID in **investigation_id** (for example, ES-00005) and **admin** in **requested_by**. The assistant leaves both empty, and Splunk needs the investigation ID to close the investigation in Lab 6.
+
+{{% notice note %}}
+You set **operator** (through your prompt) and **requested_by** only because this is a demo. In production, both would come from the human who is signed in, not from fields anyone can type in.
+{{% /notice %}}
 
 ![Action parameters filled](/images/image-688.png)
 
@@ -106,7 +114,7 @@ Approved parameters — Exactly what ran: the CVE, the investigation, the operat
 
 ![Prompt for dana.lee](/images/image-690.png)
 
-Type the example prompt for dana.lee, a Linux Patch Operator, replacing INVESTIGATION-ID with your investigation's ID, and press Enter.
+Type the example prompt for dana.lee, a Linux Patch Operator, replacing INVESTIGATION-ID with your investigation's ID, and press Enter. As in Lab 3.2, naming the operator is a workshop shortcut: in production, the operator would be the human who is signed in.
 
 **Example prompt:** Containment is done: 203.0.113.66 is blocked at the perimeter firewall. Using PatchBot, patch servers for CVE-2021-41773 as dana.lee. Reason: INVESTIGATION-ID active exploitation
 
@@ -128,9 +136,9 @@ Click on **Run action**.
 
 ![Standard and normal changes](/images/image-694.png)
 
-This time PatchBot worked within the change model: what was pre-approved ran at once, and production waits for a human.
+This time PatchBot worked within the change model: the standard change was applied automatically, and the normal change waits for approval.
 
-Connector report — The development and staging servers patched and verified under a standard change, and one normal change for both production servers, waiting for the Change Board. The agent moved fast where policy allows and stopped where policy requires a human.
+Connector report — The development and staging servers patched and verified under a standard change, and one normal change for both production servers, waiting for the Change Board. The agent moved fast where policy allows and stopped where policy requires approval.
 
 Approved parameters — The same request with dana.lee as the operator, and its SOAR action run ID.
 
@@ -166,9 +174,7 @@ Scroll its result down to **operator**.
 
 The result shows who PatchBot acted for and where that identity came from.
 
-operator — ravi.patel, the Windows Patch Operator role, and the source duo_directory: Cisco Duo's directory gave the role on this call. Nobody typed the role in, so nobody can type in a better one.
-
-toolchain — The Cisco AI Defense MCP Scanner's check of PatchBot's own MCP servers before the run: none unsafe. Lab 5 shows what happens when a server fails it.
+operator — ravi.patel, the Windows Patch Operator role, and the source duo_directory: Cisco Duo's directory gave the role on this call.
 
 Click on the arrow at the top right to show the investigation details again.
 
@@ -196,13 +202,13 @@ Click on **End**.
 
 The patching is recorded on its task: who it ran as, and the changes it made and opened.
 
-Remediate — The patch task ended, with its owner and its note. The review task is next, in Labs 4 and 5.
+Remediate — The patch task ended, with its owner and its note. The review task is next, in Lab 4.
 
 ## Outcome
 
 Lab 3 makes one request twice: it is denied for the wrong role, and carried out within the change model for the right one.
 
-**Verified operator** — Cisco Duo names the operator's role on every call; nobody types it in.
+**Verified operator** — Cisco Duo's directory gives the operator's role on every call.
 
 **Policy on every call** — Splunk Agent Observability Controls deny a patch outside the operator's role before any tool runs.
 
@@ -211,7 +217,7 @@ Lab 3 makes one request twice: it is denied for the wrong role, and carried out 
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — Trusted Agents.** Every action the agent takes runs for a verified human and passes a policy check first, so automation can never do more than the human who asked.
+**Executive outcome — Trusted Agents.** Every action the agent takes runs for a verified human and passes a policy check first, so it never exceeds the authority of the human who initiated it.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->

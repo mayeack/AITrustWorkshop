@@ -1,9 +1,9 @@
 +++
 title       = "Lab 4 — Review Denied Calls in Agent Observability"
-description = "Start the plan's review task and follow ravi.patel's denied run in Splunk Agent Observability to the Control that stopped it."
+description = "Start the plan's review task, follow ravi.patel's denied run in Splunk Agent Observability to the Control that stopped it, and end the task."
 duration    = "10 min"
 weight      = 45
-aliases     = ["/workshops/agentic-patch-ops/07-lab-5-govern/"]
+aliases     = ["/workshops/agentic-patch-ops/07-lab-5-govern/", "/workshops/agentic-patch-ops/07-lab-5-review-refused-calls/"]
 +++
 
 {{< tour "lab-4" >}}
@@ -21,7 +21,7 @@ aliases     = ["/workshops/agentic-patch-ops/07-lab-5-govern/"]
 <!-- persona:end -->
 
 {{% notice style="info" title="Objective" icon="target" %}}
-Start the plan's review task, then follow ravi.patel's denied run in Splunk Agent Observability to the policy decision that stopped it and the Controls behind it.
+Start the plan's review task, follow ravi.patel's denied run in Splunk Agent Observability to the policy decision that stopped it and the Control behind it, and end the task.
 {{% /notice %}}
 
 ## Background
@@ -50,9 +50,9 @@ Click on **Start**.
 
 The review task makes the security team look at what the agent was not allowed to do, before the change goes on.
 
-Description — Two kinds of stopped work: calls a Splunk Agent Observability Control denied, and work PatchBot refused because a Cisco AI Defense MCP Scanner verdict wasn't clean. This lab reviews the denied calls; Lab 5 reviews the refusals.
+Description — A deny is an outcome, not an error. Read which Control denied which call, and for whom: a deny by deny-patch-outside-role-os means the wrong operator was named.
 
-Respond — A Splunk search of PatchBot's denied and refused calls for this investigation. The review starts from evidence.
+Respond — A Splunk search of the calls denied for this CVE. The review starts from evidence.
 
 ### Lab 4.2 Find the Denied Run
 
@@ -118,13 +118,35 @@ Click on the back arrow at the top left.
 
 Click on the **Controls** tab.
 
+#### 4.4.2 Read the Control That Stopped the Run
+
 ![Controls](/images/image-711.png)
 
 The Controls tab lists the policies Splunk Agent Observability applies to PatchBot's tool calls, owned by the security team rather than written into the agent.
 
-Control name — Role, viewer, production approval, change scope, change window, restricted tools and an observe-everything Control, each switchable. Each is a rule a security team can read, switch and audit.
+deny-patch-outside-role-os — The Control that stopped ravi.patel's run, and an example of how a Control reads. Its rule: PatchBot patches, or opens changes for, only the operating system the initiator's role covers. It applies to the tools that patch a server or open a change, and its decision is deny, with the message the Splunk SOAR run showed in Lab 3.
+
+The other Controls — Viewer, production approval, change scope, change window, restricted tools and an observe-everything Control, each switchable. Each is a rule the security team can read, switch and audit.
 
 Step types, Stages and Execution — Tool, PRE and Server: every Control is judged on the server before the tool call runs. If Agent Observability can't answer, PatchBot refuses the call.
+
+### Lab 4.5 End the Review Task
+
+{{< tour "lab-4.5" >}}
+
+Go back to the Enterprise Security tab with your investigation.
+
+#### 4.5.1 End the Review Task
+
+![Review task in progress](/images/image-723.png)
+
+Click on **End**.
+
+![Review task ended](/images/image-724.png)
+
+The review is recorded on its task: the denied calls, and the Control that denied them.
+
+Remediate — Both tasks ended. The plan moves on to Verify, where the normal change waits for approval.
 
 ## Outcome
 

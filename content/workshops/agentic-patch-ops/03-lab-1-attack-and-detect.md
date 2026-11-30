@@ -44,10 +44,6 @@ Open the attack console at `/attack-ui` on your PseudoCo Assistant address.
 
 The attack console puts you in the attacker's seat: one button sends a known exploit for CVE-2021-41773 to a PseudoCo web server from an address outside the company.
 
-Target — The server the exploit is sent to: web-prod-01, PseudoCo's internet-facing web server. It is the server an outside attacker can reach.
-
-Console — Shows each request the attacker sends and what the server answers. You see the attack exactly as the attacker does.
-
 Leave the target at **web-prod-01 (internet-facing)** and click on **Launch the exploit**.
 
 #### 1.1.2 Read What the Server Answered
@@ -55,8 +51,6 @@ Leave the target at **web-prod-01 (internet-facing)** and click on **Launch the 
 ![Exploit answered](/images/image-602.png)
 
 The server answered the exploit: it is vulnerable, and the attacker read a system file and ran commands on it.
-
-Requests — Path-traversal requests for CVE-2021-41773, answered 200 OK with the contents of a system file and the output of commands. This is what active exploitation looks like from the outside.
 
 Now switch sides — Every request reaches Splunk as a web event, beside the vulnerability inventory the scanner sent before the attack. Everything on this page is simulated: no real system is attacked.
 
@@ -78,11 +72,11 @@ In the **Apps** panel, type **Agentic Patch Ops** in the search box and click on
 
 ![Agentic Patch Ops app](/images/image-655.png)
 
-The Agentic Patch Ops app turns what PatchBot, the patching agent in these labs, sends to Splunk into dashboards: one card per dashboard, each with a live count.
+The Agentic Patch Ops app turns what PatchBot, the patching agent in these labs, sends to Splunk into dashboards.
 
-Cards — Exposure and Patch Pipeline, Initiators and Roles, Tool-Call Policy, Agent Tool Calls and Change Chain, each with its purpose and its count for the last 24 hours. The counts include earlier activity in your environment, and the labs add to them.
+Cards — One per dashboard, each with its count for the last 24 hours. The counts include earlier activity in your environment, and the labs add to them.
 
-Scoreboard — Open KEV findings, median hours to remediate, tool calls denied by policy, production patches with approval and PatchBot sessions. These are the numbers the labs move.
+Scoreboard — The headline numbers the labs move: open KEV findings, median hours to remediate, tool calls denied by policy, production patches with approval and PatchBot sessions.
 
 Click on **Open Exposure and Patch Pipeline**.
 
@@ -92,9 +86,9 @@ Click on **Open Exposure and Patch Pipeline**.
 
 Exposure and Patch Pipeline follows every finding from the scanner's report to the fix.
 
-Open findings by timeline and severity — Every open CVE on PseudoCo's servers, grouped by its remediation deadline and severity. CVE-2021-41773 is in CISA's Known Exploited Vulnerabilities catalog, so its deadline is the shortest.
+Open findings by timeline and severity — Every open CVE on PseudoCo's servers, by remediation deadline and severity. CVE-2021-41773 is in CISA's Known Exploited Vulnerabilities catalog, so its deadline is the shortest.
 
-Remediation funnel and Time to remediate — How many findings move from reported to fixed, and how long that takes. Lab 7 records this incident's time to remediate on its response plan.
+Remediation funnel and Time to remediate — How many findings move from reported to fixed, and how long that takes.
 
 Click on **Initiators and Roles** in the left navigation.
 
@@ -106,7 +100,7 @@ Initiators and Roles shows who PatchBot acted for, with which role, and how that
 
 Sessions by role and sign-in method — Each PatchBot session, with the operator's role and whether Cisco Duo gave it. Lab 3 adds a session for each operator it runs as.
 
-Initiators with denied calls — The humans PatchBot was denied tool calls for. An agent's denials stay tied to the human it acted for.
+Initiators with denied calls — The humans PatchBot was denied tool calls for.
 
 Click on **Tool-Call Policy** in the left navigation.
 
@@ -118,7 +112,7 @@ Tool-Call Policy shows the verdict Splunk Agent Observability Controls gave on e
 
 Verdicts over time and Denies by control — Allowed and denied calls, and which Control denied what. Lab 4 follows one of these denials into its trace.
 
-Role and tool grid — Which roles called which tools, and with what verdict. Least privilege, visible at a glance.
+Role and tool grid — Which roles called which tools, and with what verdict.
 
 Click on **Agent Tool Calls** in the left navigation.
 
@@ -128,9 +122,7 @@ Click on **Agent Tool Calls** in the left navigation.
 
 Agent Tool Calls lists every tool call PatchBot made, whichever server it went to.
 
-Tool calls over time and Top tools — Calls by tool server, with their verdicts and latency. The agent's work is measured like any other service.
-
-MCP servers: latest Cisco MCP Scanner verdict — The Cisco AI Defense MCP Scanner's latest verdict on each MCP server PatchBot can use. Lab 5 puts a poisoned third-party server in front of it.
+Tool calls over time and Top tools — Calls by tool server, with their verdicts and latency.
 
 Click on **Change Chain** in the left navigation.
 
@@ -138,7 +130,7 @@ Click on **Change Chain** in the left navigation.
 
 ![Change Chain](/images/image-660.png)
 
-Change Chain replays one remediation end to end: type a finding, change or investigation ID, and it lists every event in order. There is nothing to replay yet; the optional Lab 7.4 replays this incident.
+Change Chain replays one remediation end to end: type a finding, change or investigation ID, and it lists every event in order. There is nothing to replay yet; the optional Lab 6.3 replays this incident.
 
 ### Lab 1.3 Find the Finding in Enterprise Security
 

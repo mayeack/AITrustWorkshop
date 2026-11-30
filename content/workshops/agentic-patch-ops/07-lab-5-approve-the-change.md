@@ -1,0 +1,165 @@
++++
+title       = "Lab 5 — Approve the Normal Change"
+description = "Start the approval task, sign in with Cisco Duo as the Change Approver, approve the normal change and confirm it from Splunk SOAR."
+duration    = "10 min"
+weight      = 55
+aliases     = ["/workshops/agentic-patch-ops/06-lab-4-defend/", "/workshops/agentic-patch-ops/06-lab-4-approve-the-change/", "/workshops/agentic-patch-ops/08-lab-6-approve-the-change/"]
++++
+
+{{< tour "lab-5" >}}
+
+**Pillar:** Approve<br>
+**Tool:** Cisco Duo, Splunk SOAR, Change Board<br>
+**Outcome:** Governed Automation
+
+<!-- persona:start -->
+
+{{% notice style="info" title="Who this is for" icon="users" %}}
+**Change managers** and **IT operations leaders**. Primary question: _Can automation move fast without going around change control?_
+{{% /notice %}}
+
+<!-- persona:end -->
+
+{{% notice style="info" title="Objective" icon="target" %}}
+Start the plan's approval task, sign in with Cisco Duo as sam.ortiz, the Change Approver, approve the normal change on the Change Board, and confirm it from Splunk SOAR before ending the task.
+{{% /notice %}}
+
+## Background
+
+A standard change is pre-approved, so it is applied automatically: development and staging were patched under one in Lab 3.
+
+A normal change waits for approval from a human with the Change Approver role. Once it is approved, PatchBot patches and verifies the production servers, and Splunk SOAR reads the outcome back.
+
+## Labs
+
+### Lab 5.1 Start the Approval Task
+
+{{< tour "lab-5.1" >}}
+
+#### 5.1.1 Start the Approval Task
+
+![Remediate complete](/images/image-724.png)
+
+Click on **Get the production change approved**.
+
+![Approval task](/images/image-725.png)
+
+Click on **Start**.
+
+![Approval task in progress](/images/image-726.png)
+
+The first Verify task holds the normal change until a Change Approver approves it.
+
+Respond — The **get change status - PatchBot** action. You confirm the approval from Splunk SOAR at the end of this lab.
+
+### Lab 5.2 Sign In as the Change Approver
+
+{{< tour "lab-5.2" >}}
+
+{{% notice warning "Important" %}}
+Get the workshop code from your instructor before you start. Duo must bring you back within 5 minutes of **Continue with Duo**, or you sign in again.
+{{% /notice %}}
+
+Open your PseudoCo Assistant address in a new browser tab.
+
+#### 5.2.1 Sign In with Duo
+
+![PseudoCo Assistant](/images/image-757.png)
+
+Click on **Sign in with Duo** at the top right.
+
+![Sign in with Duo](/images/image-727.png)
+
+Type **sam.ortiz** in **Username** and click on **Continue with Duo**.
+
+![Duo passcode](/images/image-728.png)
+
+Type the workshop code your instructor gave you and click on **Verify**.
+
+![PseudoCo Assistant](/images/image-729.png)
+
+Cisco Duo verified the human, not just a password, and sam.ortiz's Change Approver role comes from a Duo group.
+
+Open `/change-board-ui` on your PseudoCo Assistant address.
+
+### Lab 5.3 Approve the Normal Change
+
+{{< tour "lab-5.3" >}}
+
+{{% notice info "A synthetic application" %}}
+The Change Board is a synthetic change-management application built for this workshop. It stands in for the IT service management tool where your teams approve changes; the labs use only its approval.
+{{% /notice %}}
+
+#### 5.3.1 Approve with a Note
+
+![Change Board](/images/image-730.png)
+
+The Change Board lists the normal change from Lab 3, awaiting approval.
+
+Click on the **Decision note** box of the change awaiting approval.
+
+![Approval note](/images/image-731.png)
+
+Type the note and click on **Approve**.
+
+**Example note:** Approved: emergency fix for actively exploited CVE-2021-41773. Dev and staging verified under the standard change.
+
+![Nothing awaiting approval](/images/image-732.png)
+
+The normal change is approved, and PatchBot patches the production servers under it.
+
+### Lab 5.4 Confirm the Change in Splunk SOAR
+
+{{< tour "lab-5.4" >}}
+
+Go back to the Enterprise Security tab with your investigation.
+
+#### 5.4.1 Run the Change Status Action
+
+![Approval task in progress](/images/image-734.png)
+
+Under **Respond**, click on the run button to the left of **get change status - PatchBot**.
+
+![Change status action](/images/image-735.png)
+
+Type the normal change's ID in **change_id** (for example, CHG-1011) and click on **Run action**.
+
+![Change status action completed](/images/image-736.png)
+
+Click on **View results**.
+
+#### 5.4.2 Read the Result and End the Task
+
+![Change status](/images/image-737.png)
+
+Splunk SOAR reads the change back from PatchBot, in the investigation's automation history.
+
+Status and approver — Closed, approved by sam.ortiz, with both production servers patched. The SOC confirms the change from its own console, not from the agent's word.
+
+Click on the **Response** tab.
+
+![Approval task in progress](/images/image-738.png)
+
+Click on **End**.
+
+![Approval task ended](/images/image-739.png)
+
+The approval is recorded on its task, beside the change status that confirmed it.
+
+## Outcome
+
+Lab 5 keeps humans where they matter: normal changes wait for approval, and standard changes are applied automatically.
+
+**Standard** — Standard changes are applied automatically.
+
+**Normal** — Normal changes wait for approval from a Change Approver, signed in with Cisco Duo.
+
+**Confirmed** — Splunk SOAR reads the approved change and its outcome back into the investigation.
+
+<!-- exec-outcome:start -->
+
+{{% notice style="info" title="Executive outcome" icon="star" %}}
+**Executive outcome — Governed Automation.** One action hands the work to an agent: standard changes are applied automatically, normal changes wait for approval, and every decision is on the record.
+{{% /notice %}}
+
+<!-- exec-outcome:end -->

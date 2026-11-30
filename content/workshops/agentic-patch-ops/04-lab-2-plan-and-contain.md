@@ -26,9 +26,9 @@ Start an investigation from the finding, read the response plan it brings, ask t
 
 ## Background
 
-An investigation in Splunk Enterprise Security brings its response plan with it. The Exploited Vulnerability Response Plan has four phases, Contain, Remediate, Verify and Close, with two tasks each. Some tasks run a search, some run a Splunk SOAR action, and some are for a human. The labs work through them in order, starting and ending each one.
+An investigation in Splunk Enterprise Security brings its response plan with it: the investigation type attaches it automatically. The Exploited Vulnerability Response Plan has four phases, Contain, Remediate, Verify and Close, with two tasks each. Some tasks run a search, some run a Splunk SOAR action, and some are for a human. The labs work through the tasks in order, starting and ending each one.
 
-The Security Assistant reads the investigation, its findings and its notes, and answers in plain language. It also follows the plan: it won't start patching until the manual containment task is done and recorded.
+The Security Assistant reads the investigation, its findings and its notes, and answers in plain language: its guidance is the AI-planned response. It also follows the plan: it won't start patching until the manual containment task is done and recorded.
 
 ## Labs
 
@@ -82,7 +82,7 @@ Type the example prompt in the Security Assistant and press Enter.
 
 ![Security Assistant answer](/images/image-673.png)
 
-The Security Assistant reads the investigation before it answers, so its recommendation is about this incident rather than general advice.
+The Security Assistant reads the investigation before it answers, so its recommendation is about this incident rather than general advice. This guidance is the AI-planned response; the response plan beside it came with the investigation.
 
 Get Findings, Get Notes and Get Object By ID — The tools the assistant used to read the investigation, its findings and its notes. Every answer starts from the case's own data.
 
@@ -106,11 +106,7 @@ Click on **Start**.
 
 ![Confirm task in progress](/images/image-675.png)
 
-The first Contain task asks a human to confirm the attack and its scope before anything is patched.
-
-Description — What to confirm: which servers the attacking address reached, and every server where the CVE is still open. Those are the servers the Remediate phase patches.
-
-Respond — Two Splunk searches: the requests from the attacking address, and the servers where the CVE is open. The evidence for the decision is one click away.
+A human confirms the attack's scope outside the lab: which servers the address reached, and where the CVE is still open.
 
 Click on **End**.
 
@@ -126,11 +122,7 @@ Click on **Start**.
 
 ![Block task in progress](/images/image-678.png)
 
-The block task is a human's job by design: this lab has no firewall connector, so a human blocks the address and records it, and the AI may not report it as done.
-
-Description — Block the address at the perimeter by hand, then record where, by whom and when. The note is required, so the containment is on the record before anything is patched.
-
-Respond — A Splunk search of the requests from the attacking address over time. Requests that keep arriving after the block show it isn't in force.
+A human blocks the address at the perimeter outside the lab; here you record the block in the task's notes.
 
 Click in the **Notes** box and type where the address was blocked, by whom and when.
 
@@ -146,11 +138,7 @@ Click on **End**.
 
 ![Contain complete](/images/image-681.png)
 
-Contain is complete, and the plan shows who did each task and how the block was recorded.
-
-Contain — Both tasks carry a check mark and their owner, and the phase shows it is done. The plan's progress moves on with them.
-
-Notes — The block note, saved on its task. The Security Assistant reads it before it acts.
+Contain is complete: both tasks show a check mark and their owner.
 
 {{% notice note %}}
 The Security Assistant checks the Contain tasks before it starts patching: if the block task isn't ended with its note, it refuses to run the patch action.
@@ -158,9 +146,9 @@ The Security Assistant checks the Contain tasks before it starts patching: if th
 
 ## Outcome
 
-Lab 2 turns a finding into a response plan that humans and the AI work through together, and contains the attack first.
+Lab 2 starts the investigation with its response plan, gets the Security Assistant's guidance on how to respond, and contains the attack first.
 
-**Plan** — The investigation type attaches the plan, so every exploited vulnerability is handled the same way.
+**Plan** — The investigation type attaches the response plan, so every exploited vulnerability is handled the same way.
 
 **Ask** — The Security Assistant reads the investigation and recommends the response, in the plan's order.
 
@@ -169,7 +157,7 @@ Lab 2 turns a finding into a response plan that humans and the AI work through t
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — AI-Planned Response.** The assistant turns a finding into a response plan the analyst approves in minutes, while the steps only a human can take stay with a human and are recorded.
+**Executive outcome — AI-Planned Response.** The Security Assistant reads the investigation and recommends how to respond, in minutes, while the steps only a human can take stay with a human and are recorded.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->
