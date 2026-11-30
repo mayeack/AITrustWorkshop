@@ -82,7 +82,7 @@ Five outcomes that let you hand patching to agents and still answer for it.
 
 **AI-Planned Response** — The Security Assistant reads the investigation and recommends how to respond, in minutes, while the steps only a human can take stay with a human.
 
-**Trusted Agents** — Every action the agent takes runs for a verified human and passes a policy check first, so it never exceeds the authority of the human who initiated it.
+**Trusted Agents** — Every action the agent takes runs for a verified human and is checked against that human's authority before it runs, so the agent never exceeds it.
 
 **Governed Automation** — One action hands the work to an agent: standard changes are applied automatically, and normal changes wait for approval before Splunk SOAR applies them.
 

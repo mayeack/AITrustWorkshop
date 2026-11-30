@@ -80,7 +80,7 @@ Tabs — Trends, Agent graph, Signals, Controls and Alerts show the same runs as
 
 Click on the newest trace whose **Output** starts with **Denied for ravi.p…**.
 
-### Lab 4.3 Read the Policy Decision
+### Lab 4.3 Read the Decision
 
 {{< tour "lab-4.3" >}}
 

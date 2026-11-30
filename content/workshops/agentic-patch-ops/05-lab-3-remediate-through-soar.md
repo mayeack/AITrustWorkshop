@@ -217,7 +217,7 @@ Lab 3 makes one request for two humans, and the controls let the agent complete 
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — Trusted Agents.** Every action the agent takes runs for a verified human and passes a policy check first, so it never exceeds the authority of the human who initiated it.
+**Executive outcome — Trusted Agents.** Every action the agent takes runs for a verified human and is checked against that human's authority before it runs, so the agent never exceeds it.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->
