@@ -52,7 +52,7 @@ Leave the target at **web-prod-01 (internet-facing)** and click on **Launch the 
 
 The server answered the exploit: it is vulnerable, and the attacker read a system file and ran commands on it.
 
-Now switch sides — Every request reaches Splunk as a web event, beside the vulnerability inventory the scanner sent before the attack. Everything on this page is simulated: no real system is attacked.
+Every request reaches Splunk as a web event, beside the vulnerability inventory the scanner sent before the attack. Nothing real is attacked: the exploit and the server's answers are simulated.
 
 ### Lab 1.2 Tour the Agentic Patch Ops Dashboards
 
