@@ -26,7 +26,7 @@ Start an investigation from the finding, read the response plan it brings, ask t
 
 ## Background
 
-An investigation in Splunk Enterprise Security brings its response plan with it: the investigation type attaches it automatically. The Exploited Vulnerability Response Plan has four phases, Contain, Remediate, Verify and Close, with two tasks each. Some tasks run a search, some run a Splunk SOAR action, and some are for a human. The labs work through the tasks in order, starting and ending each one.
+An investigation in Splunk Enterprise Security brings its response plan with it: the investigation type attaches it automatically. The Exploited Vulnerability Response Plan has four phases, Contain, Remediate, Verify and Close, with eight tasks. Some tasks run a search, some run a Splunk SOAR action, and some are for a human. The labs work through the tasks in order, starting and ending each one.
 
 The Security Assistant reads the investigation, its findings and its notes, and answers in plain language: its guidance is the AI-planned response. It also follows the plan: it won't start patching until the containment tasks are done.
 
@@ -58,7 +58,7 @@ Click on **Response**.
 
 The Response tab holds the Exploited Vulnerability Response Plan, attached by the investigation type, so every exploited vulnerability is worked the same way.
 
-Exploited Vulnerability Response Plan — Four phases, Contain, Remediate, Verify and Close, with two tasks each and the plan's progress. The labs work through the tasks in order: each is started, done and ended, so the plan shows who did what and when.
+Exploited Vulnerability Response Plan — Four phases, Contain, Remediate, Verify and Close, with eight tasks and the plan's progress. The labs work through the tasks in order: each is started, done and ended, so the plan shows who did what and when.
 
 Owner, Status, Urgency, Sensitivity and Disposition — The investigation's triage fields and notes, beside the plan. The case and the work stay on one screen.
 
@@ -86,10 +86,10 @@ The Security Assistant reads the investigation before it answers, so its recomme
 
 Get Findings, Get Notes and Get Object By ID — The tools the assistant used to read the investigation, its findings and its notes. Every answer starts from the case's own data.
 
-Recommended response — Contain the attacking address first, patch every server where the CVE is open through PatchBot's patch servers action, get the production change approved, then verify and close. It follows the response plan's order.
+Recommended response — Contain the attacking address first, patch every server where the CVE is open through PatchBot's patch servers action, get the normal change approved, then verify and close. It follows the response plan's order.
 
 {{% notice note %}}
-The assistant's wording changes from run to run. Look for the order of the steps: contain, patch every affected server, approve production, verify.
+The assistant's wording changes from run to run. Look for the order of the steps: contain, patch every affected server, approve the normal change, verify.
 {{% /notice %}}
 
 Click on **Confirm the exploitation and its scope** in the plan.

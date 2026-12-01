@@ -158,7 +158,7 @@ Click on **End**.
 
 The review is recorded on its task: the denied calls, and the Control that denied them.
 
-Remediate — Both tasks ended. The plan moves on to Verify, where the normal change waits for approval.
+Remediate — Two of its three tasks ended. The third, getting the normal change approved, is Lab 5.
 
 ## Outcome
 

@@ -28,7 +28,7 @@ See Splunk resolve the investigation from the verified fixes, confirm every serv
 
 PatchBot never writes to Enterprise Security. A Splunk search watches for verified fixes, and when every affected server has one, Splunk resolves the investigation itself and writes a note naming the changes and the servers.
 
-The plan's second Verify task checks that work server by server, and the attack console shows the fix from the attacker's side.
+The plan's Verify task checks that work server by server, and the attack console shows the fix from the attacker's side.
 
 ## Labs
 
@@ -62,7 +62,7 @@ Click on **Start**.
 
 ![Verify task in progress](/images/image-742.png)
 
-The second Verify task checks each server, not the investigation's status.
+The Verify task checks each server, not the investigation's status.
 
 Description — Every server in scope needs a verified fix newer than its last open scanner report. A server reported open again after its verification isn't verified.
 

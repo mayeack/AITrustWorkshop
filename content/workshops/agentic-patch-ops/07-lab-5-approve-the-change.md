@@ -38,9 +38,9 @@ A normal change waits for approval from a human with the Change Approver role. T
 
 #### 5.1.1 Start the Approval Task
 
-![Remediate complete](/images/image-724.png)
+![Review task ended](/images/image-724.png)
 
-Click on **Get the production change approved**.
+Click on **Get the normal change approved**.
 
 ![Approval task](/images/image-725.png)
 
@@ -48,7 +48,7 @@ Click on **Start**.
 
 ![Approval task in progress](/images/image-726.png)
 
-The first Verify task holds the normal change until a Change Approver approves it.
+The last Remediate task holds the normal change until a Change Approver approves it.
 
 Respond — The **get change status - PatchBot** and **apply change - PatchBot** actions. At the end of this lab, Splunk SOAR reads the approval back and then applies the change.
 
