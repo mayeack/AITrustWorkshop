@@ -80,7 +80,11 @@ Type the workshop code your instructor gave you and click on **Verify**.
 
 Cisco Duo verified the human, not just a password, and sam.ortiz's Change Approver role comes from a Duo group.
 
-Open `/change-board-ui` on your PseudoCo Assistant address.
+Click on **MedAdvice** at the top left.
+
+![Application menu](/images/image-791.png)
+
+Click on **Change Board** under **PatchBot**.
 
 ### Lab 5.3 Approve the Normal Change
 
