@@ -29,8 +29,8 @@ Teams are also adopting AI assistants in the tools they already work in. Without
 
 | Lab | What you do | What it proves | Time |
 | --- | --- | --- | --- |
-| **Lab 1 — Splunk AI Assistant** | Investigate a burst of email from Gmail senders, explain and document a detection, find what is wrong with a broken search, and review how AI was used in the audit log | Anyone can get trustworthy answers from Splunk without writing SPL, and every answer is on the record | 45 min |
-| **Lab 2 — Splunk MCP Server** | Create an MCP token, connect VS Code with the Continue extension to Splunk, then review PCI compliance logging and cloud spend from plain-language questions | Splunk data reaches the AI tools teams already use, with the same access controls as a human | 60 min |
+| [**Lab 1 — Splunk AI Assistant**](/workshops/platform-ai/03-lab-1-ai-assistant/) | Investigate a burst of email from Gmail senders, explain and document a detection, find what is wrong with a broken search, and review how AI was used in the audit log | Anyone can get trustworthy answers from Splunk without writing SPL, and every answer is on the record | 45 min |
+| [**Lab 2 — Splunk MCP Server**](/workshops/platform-ai/04-lab-2-mcp-server/) | Create an MCP token, connect VS Code with the Continue extension to Splunk, then review PCI compliance logging and cloud spend from plain-language questions | Splunk data reaches the AI tools teams already use, with the same access controls as a human | 60 min |
 
 ## Executive Outcomes
 

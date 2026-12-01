@@ -33,7 +33,7 @@ In this lab the client is **Continue**, an AI assistant extension in a browser-b
 
 ### Lab 2.1 Create an MCP Server Token
 
-Sign in to your Splunk Cloud stack as in Setup & Prerequisites.
+Sign in to your Splunk Cloud stack as in [Setup & Prerequisites](/workshops/platform-ai/01-setup/#1-how-to-access-splunk-cloud).
 
 #### 2.1.1 Open the Splunk MCP Server App
 
@@ -51,7 +51,7 @@ Server Status — Shows that the MCP server is active on this stack.
 
 Endpoint — The address your MCP client connects to.
 
-MCP Configuration — A ready-made JSON configuration for MCP clients such as Claude Desktop. Continue uses its own format, which you add in Lab 2.2.
+MCP Configuration — A ready-made JSON configuration for MCP clients such as Claude Desktop. Continue uses its own format, which you add in [Lab 2.2](/workshops/platform-ai/04-lab-2-mcp-server/#lab-22-configure-the-mcp-client).
 
 Rotate encrypted tokens — Invalidates every encrypted token on the stack at once.
 
@@ -89,7 +89,7 @@ Next to **Endpoint**, click on **Copy** and paste the address into the same text
 
 ### Lab 2.2 Configure the MCP Client
 
-A VS Code instance with the Continue extension is provisioned for you. Go to your VS Code IDE address and sign in, as in Setup & Prerequisites.
+A VS Code instance with the Continue extension is provisioned for you. Go to your VS Code IDE address and sign in, as in [Setup & Prerequisites](/workshops/platform-ai/01-setup/#2-how-to-access-vs-code).
 
 #### 2.2.1 Open VS Code
 

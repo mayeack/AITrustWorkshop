@@ -7,8 +7,8 @@ weight      = 70
 
 ## What You Did
 
-- **Lab 1 — Splunk AI Assistant.** You investigated a burst of email from a Gmail sender, from finding the email data to a day-by-day chart and a short report, without writing SPL. You had a detection rule explained and documented, found what was wrong with a failing search, and reviewed how AI was used in your chat history and in Splunk's audit log.
-- **Lab 2 — Splunk MCP Server.** You created an MCP token for your own Splunk user and connected the Continue AI assistant in VS Code to your Splunk Cloud stack. From plain-language questions, approving each tool call, you reviewed PCI compliance logging and analyzed cloud spend, with the searches and a report for each.
+- **[Lab 1 — Splunk AI Assistant](/workshops/platform-ai/03-lab-1-ai-assistant/).** You investigated a burst of email from a Gmail sender, from finding the email data to a day-by-day chart and a short report, without writing SPL. You had a detection rule explained and documented, found what was wrong with a failing search, and reviewed how AI was used in your chat history and in Splunk's audit log.
+- **[Lab 2 — Splunk MCP Server](/workshops/platform-ai/04-lab-2-mcp-server/).** You created an MCP token for your own Splunk user and connected the Continue AI assistant in VS Code to your Splunk Cloud stack. From plain-language questions, approving each tool call, you reviewed PCI compliance logging and analyzed cloud spend, with the searches and a report for each.
 
 ## Outcome
 
