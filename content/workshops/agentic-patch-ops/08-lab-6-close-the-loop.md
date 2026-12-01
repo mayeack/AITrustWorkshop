@@ -1,6 +1,6 @@
 +++
 title       = "Lab 6 — Close the Loop"
-description = "See Splunk resolve the investigation from the verified fixes, confirm every server's fix, try the attack again and replay the Change Chain."
+description = "See Splunk resolve the investigation from the verified fixes, work the plan's verification task, try the attack again and replay the Change Chain."
 duration    = "10 min"
 weight      = 60
 aliases     = ["/workshops/agentic-patch-ops/07-lab-5-close-the-loop/", "/workshops/agentic-patch-ops/09-lab-7-close-the-loop/"]
@@ -21,14 +21,14 @@ aliases     = ["/workshops/agentic-patch-ops/07-lab-5-close-the-loop/", "/worksh
 <!-- persona:end -->
 
 {{% notice style="info" title="Objective" icon="target" %}}
-See Splunk resolve the investigation from the verified fixes, confirm every server's fix, try the attack again, and replay the Change Chain.
+See Splunk resolve the investigation from the verified fixes, work the plan's verification task, try the attack again, and replay the Change Chain.
 {{% /notice %}}
 
 ## Background
 
 PatchBot never writes to Enterprise Security. A Splunk search watches for verified fixes, and when every affected server has one, Splunk resolves the investigation itself and writes a note naming the changes and the servers.
 
-The plan's Verify task checks that work server by server, and the attack console shows the fix from the attacker's side.
+The plan's Verify task checks that work server by server, and the Attack Console shows the fix from the attacker's side.
 
 ## Labs
 
@@ -74,11 +74,11 @@ Click on **End**.
 
 {{< tour "lab-6.2" >}}
 
-Go back to the attack console tab and reload it.
+Go back to the Attack Console tab and reload it.
 
 #### 6.2.1 Launch the Exploit Again
 
-![Attack console](/images/image-743.png)
+![Attack Console](/images/image-743.png)
 
 Click on **Launch the exploit**.
 
@@ -104,7 +104,7 @@ Click on **Change Chain** in the left navigation.
 
 ![Change Chain](/images/image-755.png)
 
-Type your investigation's ID in **Investigation ID (ES-...)**.
+Replace **none** in **Investigation ID (ES-...)** with your investigation's ID and press Enter.
 
 #### 6.3.2 Read the Change Chain
 

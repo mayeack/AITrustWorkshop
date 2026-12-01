@@ -26,9 +26,9 @@ Start an investigation from the finding, read the response plan it brings, ask t
 
 ## Background
 
-An investigation in Splunk Enterprise Security brings its response plan with it: the investigation type attaches it automatically. The Exploited Vulnerability Response Plan has four phases, Contain, Remediate, Verify and Close, with eight tasks. Some tasks run a search, some run a Splunk SOAR action, and some are for a human. The labs work through the tasks in order, starting and ending each one.
+An investigation in Splunk Enterprise Security brings its response plan with it: the investigation type attaches it automatically. The Exploited Vulnerability Response Plan has four phases, Contain, Remediate, Verify and Close, with eight tasks. Some tasks run a search, some run a Splunk SOAR action, and some are for a human. The labs work through the Contain, Remediate and Verify tasks in order, starting and ending each one; the Close tasks are left for the SOC.
 
-The Security Assistant reads the investigation, its findings and its notes, and answers in plain language: its guidance is the AI-planned response. It also follows the plan: it won't start patching until the containment tasks are done.
+The Security Assistant reads the investigation, its findings and its notes, and answers in plain language: its guidance is the AI-planned response. It also follows the plan: it won't run the patch action until the containment tasks are done.
 
 ## Labs
 
@@ -58,7 +58,7 @@ Click on **Response**.
 
 The Response tab holds the Exploited Vulnerability Response Plan, attached by the investigation type, so every exploited vulnerability is worked the same way.
 
-Exploited Vulnerability Response Plan — Four phases, Contain, Remediate, Verify and Close, with eight tasks and the plan's progress. The labs work through the tasks in order: each is started, done and ended, so the plan shows who did what and when.
+Exploited Vulnerability Response Plan — Four phases, Contain, Remediate, Verify and Close, with eight tasks and the plan's progress. The labs work through the Contain, Remediate and Verify tasks in order: each is started, done and ended, so the plan shows who did what and when. The two Close tasks are left for the SOC.
 
 Owner, Status, Urgency, Sensitivity and Disposition — The investigation's triage fields and notes, beside the plan. The case and the work stay on one screen.
 
@@ -126,7 +126,7 @@ Click on the **Security Assistant** sparkle icon at the right edge of the page.
 
 ![Block prompt](/images/image-766.png)
 
-In the Security Assistant, type the example prompt, replacing INVESTIGATION-ID with your investigation's ID, and press Enter.
+In the Security Assistant, type the example prompt, replacing INVESTIGATION-ID with your investigation's ID (the ES- number beside **Queue** at the top left, for example ES-00002), and press Enter.
 
 **Example prompt:** Using Perimeter Firewall, block ip 203.0.113.66. Reason: INVESTIGATION-ID contain the source address
 
@@ -136,7 +136,7 @@ In the Security Assistant, type the example prompt, replacing INVESTIGATION-ID w
 
 The Security Assistant prepares the Splunk SOAR action and stops for your approval: nothing runs until a human reviews it.
 
-Perimeter Firewall - block ip — The action card: the address to block and this investigation, with Run action and Cancel. A human approves every containment action.
+Perimeter Firewall - block ip — The action card: the target (this investigation), the asset and the action's parameters, with Run action and Cancel. A human approves every containment action.
 
 Click on **Run action**.
 
@@ -151,7 +151,7 @@ Click on **End**.
 Contain is complete: both tasks show a check mark and their owner.
 
 {{% notice note %}}
-The Security Assistant checks the Contain tasks before it starts patching: if the block task isn't ended, it refuses to run the patch action.
+The Security Assistant follows the plan's order: if the block task isn't ended, it won't run the patch action.
 {{% /notice %}}
 
 ## Outcome

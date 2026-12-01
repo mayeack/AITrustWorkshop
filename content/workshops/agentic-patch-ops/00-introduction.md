@@ -35,7 +35,7 @@ Meanwhile, AI coding tools add code faster than ever, much of the internet runs 
 
 **Only with trust can you deploy an agentic solution.** An agent that can patch production can also break it. It acts with whatever access it is given, and nobody can tell afterwards who it acted for unless that was recorded at the time. No team will hand production to an agent it can't trust, however fast it patches.
 
-**The speed has to come from agents, and only with trust can you deploy them. The controls are what make it safe to turn them on: a confirmed incident, a plan, a verified operator, an approved normal change, and proof that the fix worked.**
+**The speed has to come from agents, and only with trust can you deploy them. The controls are what make it safe to turn them on: a confirmed incident, a plan, a named operator whose role comes from Cisco Duo, an approved normal change, and proof that the fix worked.**
 
 ---
 
@@ -53,15 +53,15 @@ It takes both. The Agentic SOC answers *which vulnerability is being exploited r
 
 **Splunk SOAR** hands the patching to the agent, as an action a human approves.
 
-**Cisco Duo** says who the agent is acting for.
+**Cisco Duo** supplies, from its directory, the role of the human the agent acts for.
 
 **Splunk Agent Observability Controls** judge every tool call against that human's role before it runs.
 
 **The Change Board** holds normal changes for a human's approval, and **Splunk SOAR** applies each one once it is approved. Standard changes are applied automatically.
 
-PatchBot and the Change Board are synthetic applications built for the workshop, standing in for the AI agents and change-management tools your teams use.
-
 **Splunk** resolves the investigation itself once it sees the verified fixes.
+
+PatchBot, the Change Board and the PseudoCo Perimeter Firewall are synthetic applications built for the workshop, standing in for the AI agents, change-management tools and perimeter firewalls your teams use.
 
 ## The Journey
 
@@ -69,21 +69,21 @@ PatchBot and the Change Board are synthetic applications built for the workshop,
 | --- | --- | --- | --- |
 | **Lab 1 — Attack and Detect** | Launch the exploit from the Attack Console, tour the dashboards in Splunk Core while the finding arrives, then open the finding and the Agentic SOC's triage | Splunk Enterprise Security detects the exploited server, already triaged | 25 min |
 | **Lab 2 — Plan and Contain** | Start the investigation, ask the Security Assistant how to respond, and complete the plan's Contain tasks | The Security Assistant recommends the response, and the investigation's response plan tracks who does what | 15 min |
-| **Lab 3 — Remediate Through SOAR, with Identity** | Run PatchBot's patch action through Splunk SOAR for two humans, see the controls let the agent complete only what the human who initiated it has the authority to execute, and record the runs | The agent acts for a verified human and never exceeds that human's authority | 20 min |
+| **Lab 3 — Remediate Through SOAR, with Identity** | Run PatchBot's patch action through Splunk SOAR for two humans, see the controls let the agent complete only what the human who initiated it has the authority to execute, and record the runs | The agent acts for a named human, with that human's role from Cisco Duo, and never exceeds that human's authority | 20 min |
 | **Lab 4 — Review Denied Calls in Agent Observability** | See how Agent Observability held the agent to the initiator's authority, and end the review task | Every call is checked against the initiator's authority before it runs, and every decision is on the record | 10 min |
 | **Lab 5 — Approve the Normal Change** | Sign in with Cisco Duo as the Change Approver and approve the normal change, then run Splunk SOAR's apply change | Standard changes are applied automatically; normal changes wait for approval, and Splunk SOAR applies them | 10 min |
-| **Lab 6 — Close the Loop** | See Splunk resolve the investigation, confirm every server's fix, try the attack again, and replay the Change Chain | The fix is proven, and the whole response is on the record | 10 min |
+| **Lab 6 — Close the Loop** | See Splunk resolve the investigation, work the plan's verification task, try the attack again, and replay the Change Chain | The fix is proven, and the whole response is on the record | 10 min |
 
 ## Executive Outcomes
 
 Five outcomes that let you hand patching to agents and still answer for it.
 
-**Exploit Detected** — Splunk Enterprise Security detects the exploited server as it happens, with the Agentic SOC's triage attached.
+**Exploit Detected** — Splunk Enterprise Security detects the exploited server and its known-exploited CVE as it happens, with the Agentic SOC's triage attached.
 
 **AI-Planned Response** — The Security Assistant reads the investigation and recommends how to respond, in minutes, while the steps only a human can take stay with a human.
 
-**Trusted Agents** — Every action the agent takes runs for a verified human and is checked against that human's authority before it runs, so the agent never exceeds it.
+**Trusted Agents** — Every action the agent takes runs for a named human whose role comes from Cisco Duo's directory, and Agent Observability checks it against that human's authority before it runs, so the agent never exceeds it; in production, that human is the one signed in with Duo.
 
-**Governed Automation** — One action hands the work to an agent: standard changes are applied automatically, and normal changes wait for approval before Splunk SOAR applies them.
+**Governed Automation** — One action hands the work to an agent: standard changes are applied automatically; normal changes wait for approval, and Splunk SOAR applies them once approved.
 
-**Auditable Agentic Ops** — Every agent action, approval and denial is on the record, and the investigation resolves from verified fixes.
+**Auditable Agentic Ops** — Every agent action, approval and fix is on the record, and the investigation resolves from verified fixes.

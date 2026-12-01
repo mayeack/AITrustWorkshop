@@ -26,7 +26,7 @@ Start the plan's Remediate task, ask the Security Assistant to run PatchBot's pa
 
 ## Background
 
-The plan's remediation runs as a Splunk SOAR action: the PatchBot connector hands the job to PatchBot, an AI patching agent. For the workshop, you name the operator the patch runs as, so you can try two roles; in production, the operator would be the human who is signed in, verified by Cisco Duo. You approve the action before it runs.
+The plan's remediation runs as a Splunk SOAR action: the PatchBot connector hands the job to PatchBot, a synthetic AI patching agent built for this workshop. For the workshop, you name the operator the patch runs as, so you can try two roles; in production, the operator would be the human who is signed in with Cisco Duo. You approve the action before it runs.
 
 Before PatchBot acts, two checks run. Cisco Duo's directory gives the operator's role, and Splunk Agent Observability Controls judge every tool call against that role before it runs.
 
@@ -66,12 +66,16 @@ Click on the **Security Assistant** sparkle icon at the right edge of the page.
 
 ![Prompt for ravi.patel](/images/image-685.png)
 
-In the Security Assistant, type the example prompt, replacing INVESTIGATION-ID with your investigation's ID (for example, ES-00005), and press Enter. ravi.patel is a Windows Patch Operator, and the four web servers run Linux.
+In the Security Assistant, type the example prompt, replacing INVESTIGATION-ID with your investigation's ID (for example, ES-00002), and press Enter. ravi.patel is a Windows Patch Operator, and the four web servers run Linux.
 
 **Example prompt:** Containment is done: 203.0.113.66 is blocked at the perimeter firewall. Using PatchBot, patch servers for CVE-2021-41773 as ravi.patel. Reason: INVESTIGATION-ID active exploitation
 
 {{% notice note %}}
-Naming the operator in the prompt is for this workshop only, so you can try two roles from one sign-in. In production, PatchBot would act for the human who is signed in, verified by Cisco Duo, and no prompt could name someone else.
+Naming the operator in the prompt is for this workshop only, so you can try two roles from one sign-in. In production, PatchBot would act for the human who is signed in with Cisco Duo, and no prompt could name someone else.
+{{% /notice %}}
+
+{{% notice note %}}
+If the assistant answers that containment isn't verified instead of preparing the action, check that both Contain tasks are ended and the block ip run succeeded, then send the prompt again.
 {{% /notice %}}
 
 #### 3.2.2 Review and Run the Action
@@ -88,7 +92,7 @@ Click on **Show more**.
 
 ![Action parameters](/images/image-687.png)
 
-Type your investigation's ID in **investigation_id** (for example, ES-00005) and **admin** in **requested_by**. The assistant leaves both empty, and Splunk needs the investigation ID to close the investigation in Lab 6.
+Type your investigation's ID in **investigation_id** (for example, ES-00002) and **admin** in **requested_by**. The assistant leaves both empty, and Splunk needs the investigation ID to resolve the investigation in Lab 6.
 
 {{% notice note %}}
 You set **operator** (through your prompt) and **requested_by** only because this is a demo. In production, both would come from the human who is signed in, not from fields anyone can type in.
@@ -96,7 +100,7 @@ You set **operator** (through your prompt) and **requested_by** only because thi
 
 ![Action parameters filled](/images/image-688.png)
 
-Check that **operator** is ravi.patel, then click on **Run action**.
+Check that **operator** is ravi.patel, then click on **Run action**. The action can run for a minute or two; don't click it again.
 
 #### 3.2.3 Read the Result
 
@@ -107,6 +111,10 @@ PatchBot refused every change: ravi.patel's role doesn't cover these servers, so
 Connector report — Denied for ravi.patel, a Windows Patch Operator, on every server, with the reason in the security team's own words. The human asking learns why, and which role would be allowed.
 
 Approved parameters — Exactly what ran: the CVE, the investigation, the operator, the reason and the requester, with the SOAR action run ID. Every automated action is attributable.
+
+{{% notice note %}}
+If PatchBot answers that there is nothing to patch, someone in your environment has already applied the change: read the result and go on.
+{{% /notice %}}
 
 ### Lab 3.3 Patch as the Right Role
 
@@ -132,7 +140,7 @@ Type your investigation's ID in **investigation_id** and **admin** in **requeste
 
 ![Action parameters filled](/images/image-693.png)
 
-Click on **Run action**.
+Click on **Run action**. The action can run for a minute or two; don't click it again.
 
 #### 3.3.3 Read the Result
 
@@ -144,8 +152,10 @@ Connector report — The development and staging servers patched and verified un
 
 Approved parameters — The same request with dana.lee as the operator, and its SOAR action run ID.
 
+Note the two change IDs: you record them in Lab 3.4.
+
 {{% notice note %}}
-If the assistant answers that containment isn't verified instead of preparing the action, check that both Contain tasks are ended and the block ip run succeeded, then send the prompt again.
+Only the first dana.lee run in your environment applies the standard change; later runs report only the normal change. If yours reports only the normal change, take both change IDs from the investigation's **PatchBot: progress** note in Lab 3.4. As in Lab 3.2, if PatchBot answers that there is nothing to patch, someone in your environment has already applied the change: read the result and go on.
 {{% /notice %}}
 
 Click on the **Automation** tab.
@@ -188,11 +198,13 @@ Click on the **Response** tab.
 
 ![Remediate task in progress](/images/image-684.png)
 
-Scroll the task down to its **Notes** box, click in it and type the run's change IDs from dana.lee's connector report.
+Scroll the task down to its **Notes** box, click in it and type the two change IDs you noted in Lab 3.3.
 
-**Example note:** Patched as dana.lee through PatchBot: standard change CHG-1010 for web-dev-01 and web-stg-01, normal change CHG-1011 for web-prod-01 and web-prod-02, waiting for the Change Board.
+**Example note:** Patched as dana.lee through PatchBot: Standard change CHG-1014 for web-dev-01 and web-stg-01, normal change CHG-1015 for web-prod-01 and web-prod-02, waiting for the Change Board.
 
 ![Remediate note](/images/image-700.png)
+
+PatchBot: progress — Splunk's note on the investigation, added a minute or two after the dana.lee run: which servers have a verified fix, which are still waiting, and both changes. The remediation's progress is on the case record, not only in the agent's report.
 
 Click on **Save**.
 
@@ -210,7 +222,7 @@ Remediate — The patch task ended, with its owner and its note. The review task
 
 Lab 3 makes one request for two humans, and the controls let the agent complete only what the human who initiated it has the authority to execute: denied for ravi.patel, carried out within the change model for dana.lee.
 
-**Verified operator** — Cisco Duo's directory gives the operator's role on every call.
+**Operator's role from Cisco Duo** — Cisco Duo's directory gives the role of the human the agent acts for, on every call; in production, that human is the one signed in with Duo.
 
 **Authority checked on every call** — Splunk Agent Observability Controls deny a patch outside the operator's role before any tool runs.
 
@@ -219,7 +231,7 @@ Lab 3 makes one request for two humans, and the controls let the agent complete 
 <!-- exec-outcome:start -->
 
 {{% notice style="info" title="Executive outcome" icon="star" %}}
-**Executive outcome — Trusted Agents.** Every action the agent takes runs for a verified human and is checked against that human's authority before it runs, so the agent never exceeds it.
+**Executive outcome — Trusted Agents.** Every action the agent takes runs for a named human whose role comes from Cisco Duo's directory, and Agent Observability checks it against that human's authority before it runs, so the agent never exceeds it; in production, that human is the one signed in with Duo.
 {{% /notice %}}
 
 <!-- exec-outcome:end -->

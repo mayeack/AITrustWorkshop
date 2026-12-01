@@ -9,7 +9,7 @@ aliases     = ["/workshops/agentic-patch-ops/03-lab-1-detect/"]
 {{< tour "lab-1" >}}
 
 **Pillar:** Detect<br>
-**Tool:** PseudoCo attack console, Splunk Enterprise Security, Agentic SOC, Splunk Core<br>
+**Tool:** PseudoCo Attack Console, Splunk Enterprise Security, Agentic SOC, Splunk Core<br>
 **Outcome:** Exploit Detected
 
 <!-- persona:start -->
@@ -21,12 +21,12 @@ aliases     = ["/workshops/agentic-patch-ops/03-lab-1-detect/"]
 <!-- persona:end -->
 
 {{% notice style="info" title="Objective" icon="target" %}}
-Launch a known exploit against a PseudoCo web server from the attack console, tour the dashboards in Splunk Core while the finding arrives, then find the finding Splunk Enterprise Security raises and read the Agentic SOC's triage.
+Launch a known exploit against a PseudoCo web server from the Attack Console, tour the dashboards in Splunk Core while the finding arrives, then find the finding Splunk Enterprise Security raises and read the Agentic SOC's triage.
 {{% /notice %}}
 
 ## Background
 
-CVE-2021-41773 is a path-traversal flaw in Apache HTTP Server 2.4.49, listed in the CISA Known Exploited Vulnerabilities catalog. An attacker who reaches a vulnerable server can read files outside the web root and, where CGI is enabled, run commands.
+CVE-2021-41773 is a path-traversal flaw in Apache HTTP Server 2.4.49, listed in the CISA Known Exploited Vulnerabilities (KEV) catalog. An attacker who reaches a vulnerable server can read files outside the web root and, where CGI is enabled, run commands.
 
 PseudoCo's vulnerability scanner already reports the CVE on four web servers. In this lab you play the attacker against one of them. Splunk Enterprise Security joins the attack traffic with the vulnerability inventory and raises one finding for the active exploitation, and the Agentic SOC triages it before an analyst opens it. While that happens, you tour the dashboards Splunk Core builds from PatchBot's events.
 
@@ -42,6 +42,8 @@ Open your PseudoCo Assistant address.
 
 ![PseudoCo Assistant](/images/image-757.png)
 
+PseudoCo Assistant opens on its MedAdvice chat page: the labs use only its menu and its Duo sign-in.
+
 Click on **MedAdvice** at the top left.
 
 ![Application menu](/images/image-792.png)
@@ -50,9 +52,9 @@ Click on **Attack Console** under **PatchBot**.
 
 #### 1.1.2 Launch the Exploit
 
-![Attack console](/images/image-601.png)
+![Attack Console](/images/image-601.png)
 
-The attack console puts you in the attacker's seat: one button sends a known exploit for CVE-2021-41773 to a PseudoCo web server from an address outside the company.
+The Attack Console puts you in the attacker's seat: one button sends a known exploit for CVE-2021-41773 to a PseudoCo web server from an address outside the company.
 
 Leave the target at **web-prod-01 (internet-facing)** and click on **Launch the exploit**.
 
@@ -82,11 +84,11 @@ In the **Apps** panel, type **Agentic Patch Ops** in the search box and click on
 
 ![Agentic Patch Ops app](/images/image-655.png)
 
-Splunk Core turns what PatchBot, the patching agent in these labs, sends to it into dashboards.
-
-Cards — One per dashboard, each with its count for the last 24 hours. The counts include earlier activity in your environment, and the labs add to them.
+Splunk Core turns what PatchBot, the synthetic patching agent in these labs, sends to it into dashboards.
 
 Scoreboard — The headline numbers the labs move: open KEV findings, median hours to remediate, tool calls denied by policy, production patches with approval and PatchBot sessions.
+
+Cards — One per dashboard, each with its count for the last 24 hours. The counts include earlier activity in your environment, and the labs add to them.
 
 Click on **Open Exposure and Patch Pipeline**.
 
@@ -96,7 +98,7 @@ Click on **Open Exposure and Patch Pipeline**.
 
 Exposure and Patch Pipeline follows every finding from the scanner's report to the fix.
 
-Open findings by timeline and severity — Every open CVE on PseudoCo's servers, by remediation deadline and severity. CVE-2021-41773 is in CISA's Known Exploited Vulnerabilities catalog, so its deadline is the shortest.
+Open findings by timeline and severity — Every open CVE on PseudoCo's servers, by remediation deadline and severity. CVE-2021-41773 is in KEV, automatable and of total impact, so it has the shortest deadline, 3 days.
 
 Remediation funnel and Time to remediate — How many findings move from reported to fixed, and how long that takes.
 
@@ -176,7 +178,7 @@ AI Disposition — The Agentic SOC's verdict, filled in on its own once its tria
 If the AI Disposition is still empty, wait a minute and click **Refresh** above the queue: the Agentic SOC can take up to ten minutes.
 {{% /notice %}}
 
-Click on **Active exploitation of CVE-2021-41773 on web-prod-01**.
+Click on **Active exploitation of CVE-2021-41773 on web-prod-01**. If the queue lists more than one finding with this title, open the one your presenter names.
 
 ### Lab 1.4 Read the Agentic SOC's Triage
 
@@ -188,7 +190,7 @@ Click on **Active exploitation of CVE-2021-41773 on web-prod-01**.
 
 The finding opens with the Agentic SOC's triage already attached, so the analyst starts from a judgment and its evidence rather than from raw events.
 
-Description — Names the attacking address, what the server answered, the CVE's CISA KEV status and every other server that shares the flaw. The finding carries the whole scope, not only the server under attack.
+Description — Names the attacking address, the exploit requests it sent, the server under attack and what that server answered. The finding states its evidence, not just an alert name.
 
 Owner, Status, Urgency, Sensitivity and Disposition — Who owns the finding and how it is judged. Filling them is what turns an alert into accountable casework.
 

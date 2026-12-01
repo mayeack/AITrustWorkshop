@@ -28,7 +28,7 @@ Start the plan's review task and see how Splunk Agent Observability delivers tru
 
 Splunk Agent Observability is how the agent's actions stay trusted. It records every PatchBot run as a trace in Splunk Observability Cloud: the request and who it was made for, each step, each tool call, and the decision made before each call.
 
-Its Controls are the security team's rules on PatchBot's tool calls: role, viewer, production approval, change scope, change window and restricted tools. Each checks the call against the authority of the human who initiated the run, before the tool runs, and a deny stops the call.
+Its Controls are the security team's rules on PatchBot's tool calls: role, viewer, production approval, change scope, change window and restricted tools, plus one that only records every patch attempt. Each rule checks the call against the authority of the human who initiated the run, before the tool runs, and a deny stops the call.
 
 ## Labs
 
@@ -66,17 +66,17 @@ Open Splunk Observability Cloud in a new browser tab.
 
 Click on **Agent Observability -> Agent streams**.
 
-![Agent Streams](/images/image-706.png)
+![Agent streams](/images/image-706.png)
 
 Click on **PatchBot**.
 
 ![PatchBot agent stream](/images/image-707.png)
 
-The PatchBot agent stream records every PatchBot run as a trace: each request from Splunk SOAR, each approved change and each scheduled read of the estate.
+The PatchBot agent stream records every PatchBot run as a trace: each request from Splunk SOAR, each approved change and each scheduled read of the servers it manages.
 
 Tracing — One row per run, with its input (the request), its output and its number of spans. Every request is on the record with what came of it.
 
-Tabs — Trends, Agent graph, Signals, Controls and Alerts show the same runs as metrics, a graph, quality signals, the policies and the alerts.
+Tabs — Trends, Agent graph, Signals, Controls and Alerts show the same runs as metrics, a graph, quality signals, the Controls and the alerts.
 
 Click on the newest trace whose **Output** starts with **Denied for ravi.p…**.
 
@@ -90,7 +90,7 @@ Click on the newest trace whose **Output** starts with **Denied for ravi.p…**.
 
 The trace shows ravi.patel's run step by step, with the decision on ravi.patel's authority before each tool call.
 
-Steps — The workflow, the PatchBot agent and its tool calls, with a deny-patch-outside-role-os control span for each change it tried. The Control checked each change against ravi.patel's role before the change tool could run, so it never did.
+Steps — The workflow, the PatchBot agent and its tool calls, with a deny-patch-outside-role-os control span for each change it tried (the execute_tool span under each one is the refused call). The Control checked each change against ravi.patel's role before the change tool could run, so it never did.
 
 Input and Output — The request from Splunk SOAR and PatchBot's answer: denied, with the reason.
 
@@ -126,9 +126,9 @@ The Controls tab lists the rules Splunk Agent Observability applies to PatchBot'
 
 deny-patch-outside-role-os — The Control that stopped ravi.patel's run, and an example of how a Control reads. Its rule: PatchBot patches, or opens changes for, only the operating system the initiator's role covers. It applies to the tools that patch a server or open a change, and its decision is deny, with the message the Splunk SOAR run showed in Lab 3.
 
-The other Controls — Viewer, production approval, change scope, change window, restricted tools and an observe-everything Control, each switchable. Each is a rule the security team can read, switch and audit.
+The other Controls — Viewer, production approval, change scope, change window, restricted tools and a Control that records every patch attempt, each switchable. Each is a rule the security team can read, switch and audit.
 
-Step types, Stages and Execution — Tool, PRE and Server: every Control is judged on the server before the tool call runs. If Agent Observability can't answer, PatchBot refuses the call.
+Step types, Stages and Execution — Tool, PRE and Server: every Control is judged on the server before the tool call runs. If Agent Observability can't answer, PatchBot refuses any call that would change something.
 
 Click on **deny-patch-outside-role-os**.
 

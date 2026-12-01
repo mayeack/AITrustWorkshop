@@ -80,6 +80,10 @@ Type the workshop code your instructor gave you and click on **Verify**.
 
 Cisco Duo verified the human, not just a password, and sam.ortiz's Change Approver role comes from a Duo group.
 
+{{% notice note %}}
+Sharing one approver and one workshop code is for this lab only. In production, each approver signs in as themselves.
+{{% /notice %}}
+
 Click on **MedAdvice** at the top left.
 
 ![Application menu](/images/image-791.png)
@@ -100,13 +104,17 @@ The Change Board is a synthetic change-management application built for this wor
 
 The Change Board lists the normal change from Lab 3, awaiting approval.
 
+{{% notice note %}}
+Your presenter may approve and apply the change once, on the shared screen, for the whole room. If nothing is awaiting approval, someone in your environment has approved the change: click on **All** to see it.
+{{% /notice %}}
+
 Click on the **Decision note** box of the change awaiting approval.
 
 ![Approval note](/images/image-731.png)
 
 Type the note and click on **Approve**.
 
-**Example note:** Approved: emergency fix for actively exploited CVE-2021-41773. Dev and staging verified under the standard change.
+**Example note:** Approved: Emergency fix for actively exploited CVE-2021-41773. Dev and staging verified under the standard change.
 
 ![Nothing awaiting approval](/images/image-732.png)
 
@@ -130,7 +138,7 @@ Under **Respond**, click on the run button to the left of **get change status - 
 
 ![Change status action](/images/image-735.png)
 
-Type the normal change's ID in **change_id** (for example, CHG-1011) and click on **Run action**.
+Type the normal change's ID in **change_id** (for example, CHG-1015) and click on **Run action**.
 
 ![Change status action completed](/images/image-736.png)
 
@@ -152,7 +160,7 @@ Under **Respond**, click on the run button to the left of **apply change - Patch
 
 ![Apply change action](/images/image-762.png)
 
-Type the same change ID in **change_id** and click on **Run action**.
+Type the same change ID in **change_id** and click on **Run action**. The action can run for a minute or two; don't click it again.
 
 ![Apply change completed](/images/image-763.png)
 
@@ -163,6 +171,10 @@ Click on **View results**.
 Splunk SOAR has PatchBot patch both production servers under the approved change, each call judged by the Controls, and the change closes.
 
 Result — Run as the change's requester, a Linux Patch Operator: both production servers patched and verified, and the change closed. The approval came from a human; the patch came through Splunk SOAR.
+
+{{% notice note %}}
+If apply change answers that the change is already applied, someone in your environment has applied it: read the result and go on.
+{{% /notice %}}
 
 Click on the **Response** tab.
 

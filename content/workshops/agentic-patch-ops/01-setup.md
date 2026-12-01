@@ -33,7 +33,9 @@ PatchBot acts for the human named in each request, and takes that human's role f
 | sam.ortiz | Change Approver | Lab 5: approves the normal change on the Change Board |
 
 {{% notice note %}}
-The labs act on one set of four web servers per environment, so everyone in the same environment works the same finding and investigation.
+The labs act on one set of four web servers per environment, so everyone in the same environment works the same finding and investigation. Open the finding your presenter names, and launch the exploit only in Labs 1.1 and 6.2.
+
+Some steps happen once per environment: Start investigation, each task's Start and End, the block, the first dana.lee run (the only one that opens and applies the standard change), the approval and the apply change. If a step is already done when you get there, read the screen and go on to the next step.
 {{% /notice %}}
 
 ## 1. How to Access PseudoCo Assistant
