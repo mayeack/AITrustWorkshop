@@ -36,9 +36,19 @@ PseudoCo's vulnerability scanner already reports the CVE on four web servers. In
 
 {{< tour "lab-1.1" >}}
 
-Open the attack console at `/attack-ui` on your PseudoCo Assistant address.
+Open your PseudoCo Assistant address.
 
-#### 1.1.1 Launch the Exploit
+#### 1.1.1 Open the Attack Console
+
+![PseudoCo Assistant](/images/image-757.png)
+
+Click on **MedAdvice** at the top left.
+
+![Application menu](/images/image-792.png)
+
+Click on **Attack Console** under **PatchBot**.
+
+#### 1.1.2 Launch the Exploit
 
 ![Attack console](/images/image-601.png)
 
@@ -46,7 +56,7 @@ The attack console puts you in the attacker's seat: one button sends a known exp
 
 Leave the target at **web-prod-01 (internet-facing)** and click on **Launch the exploit**.
 
-#### 1.1.2 Read What the Server Answered
+#### 1.1.3 Read What the Server Answered
 
 ![Exploit answered](/images/image-602.png)
 
