@@ -19,11 +19,11 @@ All lab work happens in your web browser; there is nothing to install. Before yo
 | **Splunk Cloud** | Your workshop stack: the Splunk AI Assistant, Search and the Splunk MCP Server app | Labs 1 and 2 |
 | **VS Code** | A browser-based VS Code with the Continue AI assistant, which you connect to your Splunk Cloud stack | Lab 2 |
 
-Your instructor gives you four things: your Splunk Cloud stack address, your Splunk username (for example **user_5**) and password, and the address and password of your VS Code IDE.
+Go to the event link, [splunk.show/LkIyO](https://splunk.show/LkIyO), to access your instances. It gives you your Splunk Cloud stack address, your Splunk username (for example **user_5**) and password, and the address and password of your VS Code IDE.
 
 ## 1. How to Access Splunk Cloud
 
-Go to your Splunk Cloud stack address.
+Open your Splunk Cloud stack address from the event link.
 
 ![Splunk Cloud sign-in page](/images/image-793.png)
 
@@ -39,8 +39,8 @@ Paste the password rather than typing it. A few failed attempts lock the account
 
 ## 2. How to Access VS Code
 
-Go to your VS Code IDE address. You use it in Lab 2.
+Open your VS Code IDE address from the event link. You use it in Lab 2.
 
 ![Splunk MCP Server IDE sign-in page](/images/image-795.png)
 
-Enter the IDE password and click on **Sign In**. Lab 2.2 takes you through the first screens.
+Enter the IDE password from the event link and click on **Sign In**. Lab 2.2 takes you through the first screens.
