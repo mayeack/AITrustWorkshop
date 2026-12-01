@@ -14,16 +14,20 @@ All lab work happens in your web browser; there is nothing to install. Before yo
 
 ## What You Will Use
 
-| **Environment** | **What it is** | **Used in** |
-| --- | --- | --- |
-| **Splunk Cloud** | Your workshop stack: the Splunk AI Assistant, Search and the Splunk MCP Server app | [Lab 1](/workshops/platform-ai/03-lab-1-ai-assistant/) and [Lab 2](/workshops/platform-ai/04-lab-2-mcp-server/) |
-| **VS Code** | A browser-based VS Code with the Continue AI assistant, which you connect to your Splunk Cloud stack | [Lab 2](/workshops/platform-ai/04-lab-2-mcp-server/) |
+| **Environment** | **Instance in the event** | **What it is** | **Used in** |
+| --- | --- | --- | --- |
+| **Splunk Cloud** | **Splunk AI Assistant for SPL** | Your workshop stack: the Splunk AI Assistant, Search and the Splunk MCP Server app | [Lab 1](/workshops/platform-ai/03-lab-1-ai-assistant/) and [Lab 2](/workshops/platform-ai/04-lab-2-mcp-server/) |
+| **VS Code** | **MCP Instance** | A browser-based VS Code with the Continue AI assistant, which you connect to your Splunk Cloud stack | [Lab 2](/workshops/platform-ai/04-lab-2-mcp-server/) |
 
-Go to the event link, [splunk.show/LkIyO](https://splunk.show/LkIyO), to access your instances. It gives you your Splunk Cloud stack address, your Splunk username (for example **user_5**) and password, and the address and password of your VS Code IDE.
+Your facilitator provides the event link where you access your instances. The event lists two instances: **Splunk AI Assistant for SPL** gives you your Splunk Cloud stack address, your Splunk username (for example **user_5**) and password, and **MCP Instance** gives you the address and password of your VS Code IDE.
+
+{{% notice note %}}
+**SLC event, 1 December:** the event link is [splunk.show/LkIyO](https://splunk.show/LkIyO).
+{{% /notice %}}
 
 ## 1. How to Access Splunk Cloud
 
-Open your Splunk Cloud stack address from the event link.
+Open your Splunk Cloud stack address from the **Splunk AI Assistant for SPL** instance in the event.
 
 ![Splunk Cloud sign-in page](/images/image-793.png)
 
@@ -39,8 +43,8 @@ Paste the password rather than typing it. A few failed attempts lock the account
 
 ## 2. How to Access VS Code
 
-Open your VS Code IDE address from the event link. You use it in [Lab 2](/workshops/platform-ai/04-lab-2-mcp-server/).
+Open your VS Code IDE address from the **MCP Instance** in the event. You use it in [Lab 2](/workshops/platform-ai/04-lab-2-mcp-server/).
 
 ![Splunk MCP Server IDE sign-in page](/images/image-795.png)
 
-Enter the IDE password from the event link and click on **Sign In**. [Lab 2.2](/workshops/platform-ai/04-lab-2-mcp-server/#lab-22-configure-the-mcp-client) takes you through the first screens.
+Enter the **MCP Instance** password and click on **Sign In**. [Lab 2.2](/workshops/platform-ai/04-lab-2-mcp-server/#lab-22-configure-the-mcp-client) takes you through the first screens.
