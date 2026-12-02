@@ -94,17 +94,13 @@ Splunk still sees the attempts, and raises no new active-exploitation finding: t
 
 {{< tour "lab-6.3" >}}
 
-Go back to the Splunk Core dashboards tab.
+Go back to the Splunk Core dashboards tab. It still shows **Change Chain** from Lab 1.2.
 
 #### 6.3.1 Open the Change Chain
 
-![Agent Tool Calls](/images/image-754.png)
-
-Click on **Change Chain** in the left navigation.
-
 ![Change Chain](/images/image-755.png)
 
-Replace **none** in **Investigation ID (ES-...)** with your investigation's ID and press Enter.
+Replace **\*** in **Investigation ID (ES-...)** with your investigation's ID and press Enter.
 
 #### 6.3.2 Read the Change Chain
 

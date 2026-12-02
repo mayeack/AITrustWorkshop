@@ -124,7 +124,7 @@ Nothing is awaiting approval any more. Click on **All**.
 
 The normal change is approved and waits for Splunk SOAR to apply it: the approval only records the decision.
 
-### Lab 5.4 Confirm the Change in Splunk SOAR
+### Lab 5.4 Confirm and Apply the Change in Splunk SOAR
 
 {{< tour "lab-5.4" >}}
 
@@ -144,7 +144,7 @@ Type the normal change's ID in **change_id** (for example, CHG-1015) and click o
 
 Click on **View results**.
 
-#### 5.4.2 Read the Result and End the Task
+#### 5.4.2 Read the Change Status
 
 ![Change status](/images/image-737.png)
 
@@ -153,6 +153,8 @@ Splunk SOAR reads the change back from PatchBot, in the investigation's automati
 Status and approver — Approved by sam.ortiz, and nothing is patched yet. The SOC confirms the approval from its own console, not from the agent's word.
 
 Click on the **Response** tab.
+
+#### 5.4.3 Apply the Change
 
 ![Approval task in progress](/images/image-738.png)
 
@@ -177,6 +179,8 @@ If apply change answers that the change is already applied, someone in your envi
 {{% /notice %}}
 
 Click on the **Response** tab.
+
+#### 5.4.4 End the Task
 
 ![Approval task applied](/images/image-765.png)
 

@@ -86,7 +86,7 @@ In the **Apps** panel, type **Agentic Patch Ops** in the search box and click on
 
 Splunk Core turns what PatchBot, the synthetic patching agent in these labs, sends to it into dashboards.
 
-Scoreboard — The headline numbers the labs move: open KEV findings, median hours to remediate, tool calls denied by policy, production patches with approval and PatchBot sessions.
+Scoreboard — The headline numbers the labs move: open KEV findings, median hours to remediate, hosts with an open CVE, production patches with approval and changes awaiting approval.
 
 Cards — One per dashboard, each with its count for the last 24 hours. The counts include earlier activity in your environment, and the labs add to them.
 
@@ -162,21 +162,39 @@ Click on **Mission Control**.
 
 #### 1.3.2 Filter the Analyst Queue
 
-![Analyst Queue](/images/image-663.png)
-
-Type **Active exploitation of CVE-2021-41773** in the search box at the top right of the Analyst Queue and press Enter, then click on **Findings**.
+![Analyst Queue](/images/image-894.png)
 
 The Analyst Queue is where detections become casework: every finding and investigation waits here for a human to own and resolve it.
 
+Type **Active exploitation of CVE-2021-41773** in the search box at the top right of the Analyst Queue and press Enter.
+
+![Analyst Queue searched](/images/image-895.png)
+
+Click on **Findings**.
+
+![Analyst Queue, findings only](/images/image-663.png)
+
 Filters — The search, the type and the time range narrow the queue to one kind of finding. In a busy SOC, this is how an analyst works one incident without the noise of the rest.
 
-Finding — The title names the exploited CVE and the server, the entity is the server under attack, and the score is the finding's risk. Scroll the table right: Status New and Owner unassigned mean nobody has picked it up yet.
+Finding — The title names the exploited CVE and the server, the entity is the server under attack, and the score is the finding's risk.
+
+Scroll the table to the right.
+
+#### 1.3.3 Read the Finding's Verdict and Status
+
+![AI Disposition, Status and Owner](/images/image-896.png)
 
 AI Disposition — The Agentic SOC's verdict, filled in on its own once its triage finishes. The analyst knows where to start before reading a single event.
+
+Status and Owner — New and unassigned: nobody has picked the finding up yet.
 
 {{% notice note %}}
 If the AI Disposition is still empty, wait a minute and click **Refresh** above the queue: the Agentic SOC can take up to ten minutes.
 {{% /notice %}}
+
+Scroll the table back to the left.
+
+![Analyst Queue, findings only](/images/image-663.png)
 
 Click on **Active exploitation of CVE-2021-41773 on web-prod-01**. If the queue lists more than one finding with this title, open the one your presenter names.
 

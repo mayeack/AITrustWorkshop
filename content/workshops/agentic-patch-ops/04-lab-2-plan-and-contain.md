@@ -110,6 +110,8 @@ A human confirms the attack's scope outside the lab: which servers the address r
 
 Click on **End**.
 
+#### 2.3.2 Block the Address Through SOAR
+
 ![Block task](/images/image-676.png)
 
 Click on **Block the source address**.
@@ -129,8 +131,6 @@ Click on the **Security Assistant** sparkle icon at the right edge of the page.
 In the Security Assistant, type the example prompt, replacing INVESTIGATION-ID with your investigation's ID (the ES- number beside **Queue** at the top left, for example ES-00002), and press Enter.
 
 **Example prompt:** Using Perimeter Firewall, block ip 203.0.113.66. Reason: INVESTIGATION-ID contain the source address
-
-#### 2.3.2 Block the Address Through SOAR
 
 ![Block action card](/images/image-758.png)
 
