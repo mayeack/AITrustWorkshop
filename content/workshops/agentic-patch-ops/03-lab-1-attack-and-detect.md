@@ -189,7 +189,7 @@ AI Disposition — The Agentic SOC's verdict, filled in on its own once its tria
 Status and Owner — New and unassigned: nobody has picked the finding up yet.
 
 {{% notice note %}}
-If the AI Disposition is still empty, wait a minute and click **Refresh** above the queue: the Agentic SOC can take up to ten minutes.
+If the AI Disposition column is missing or still empty, wait a minute and reload the page: the Agentic SOC can take up to ten minutes, and the queue's **Refresh** button doesn't bring the column back.
 {{% /notice %}}
 
 Scroll the table back to the left.
