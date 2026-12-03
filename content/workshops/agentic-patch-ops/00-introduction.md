@@ -61,9 +61,9 @@ It takes both. The Agentic SOC answers *which vulnerability is being exploited r
 
 **Splunk** resolves the investigation itself once it sees the verified fixes.
 
-![Agentic Patch Ops architecture diagram: PatchBot, the agentic patching agent, at the hub, with Splunk Agent Observability, Cisco Duo, Splunk SOAR, the Splunk MCP Server, Splunk Core, and Splunk Enterprise Security with the Agentic SOC around it](/images/image-893.png)
+![Agentic Patch Ops architecture diagram: an agentic attack exploits the endpoint; Splunk Enterprise Security with the Agentic SOC, Splunk SOAR and Cisco Secure Firewall detect, orchestrate and contain; the Splunk MCP Server gives PatchBot the investigation; Splunk Agent Observability and Cisco Duo check every tool call against a named human's authority; Splunk Core records every call, change and verdict](/images/image-893.png)
 
-Agentic Patch Ops architecture: PatchBot sits at the hub, and each Splunk and Cisco product around it adds one kind of trust before the agent patches anything. Cisco Duo supplies the role of the human behind every action, Splunk Agent Observability checks every tool call against that human's authority before it runs, Splunk SOAR runs every hand-off, the Splunk MCP Server gives the agent the investigation it works from, and Splunk Core keeps every call, change and verdict on the record, so Splunk Enterprise Security resolves the investigation only from verified fixes.
+Agentic Patch Ops architecture: an agentic attack exploits the endpoint, and each Splunk and Cisco product adds one kind of trust before the agent patches anything. Splunk Enterprise Security and the Agentic SOC detect the exploit, Splunk SOAR runs every hand-off, and Cisco Secure Firewall blocks the attacker at the perimeter. The Splunk MCP Server gives PatchBot the investigation it works from, Splunk Agent Observability checks every tool call against the authority of the human behind it, and Cisco Duo supplies that human's role. Splunk Core keeps every call, change and verdict on the record, so Splunk Enterprise Security resolves the investigation only from verified fixes.
 
 PatchBot, the Change Board and the PseudoCo Perimeter Firewall are synthetic applications built for the workshop, standing in for the AI agents, change-management tools and perimeter firewalls your teams use.
 
