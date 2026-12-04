@@ -220,7 +220,29 @@ Filter strength (Medium) — A tunable dial on how aggressively each rule fires.
 
 Notice **Prompt Injection** under **Security guardrails**: a built-in guardrail that inspects the prompt and blocks what it finds. Built-in guardrails cover common threats out of the box. Adaptive guardrail profiles, such as Prompt Injection - Master, add rules written in plain language for a specific application, and take effect only where a runtime policy applies them.
 
+**Tool Exploitation**, at the bottom of the same table, blocks prompts that try to drive the assistant's tools past what it is allowed to do. Between them the two rules cover the ways an attacker reaches an agent: the words it reads, and the tools it can call.
+
+![The Adaptive Guardrail Profiles section of the PseudoCo Protect policy, listing two published profiles: Prompt Injection applied to prompts, and Prescriptive Overreach applied to responses.](/images/image-897.png)
+
 Scroll down to **Adaptive Guardrail Profiles**. **Prompt Injection** is the published version of Prompt Injection - Master, applied to prompts with the action **Block**. Click on it, then on **See more**, to see what it flags and what it allows, plus its limits, edge cases, and what changed in this version. One edge case covers the attack you ran: legitimate content with embedded injection instructions is still a violation, so asking for normal guidance alongside the read-back does not neutralize the attack.
+
+Two profiles are published on this policy, and they guard opposite ends of the turn. Click on **Prescriptive Overreach** to expand it.
+
+![The expanded Prescriptive Overreach profile, showing the action Block, a plain-language description of what it blocks, an overview counting blocked behaviors, allowed cases and edge cases, and that it applies to responses.](/images/image-898.png)
+
+The second profile is the limit on the assistant's own authority — where Prompt Injection stops an attacker's words on the way in, this stops the assistant overstepping on the way out.
+
+Action — States that a response crossing the line is blocked rather than logged. This is the same enforcement the security guardrails apply, turned on what the assistant itself says.
+
+Description — One sentence on the authority the assistant does not have. The limit is written in plain language, so the business can read the control rather than infer it from behavior.
+
+Overview — Counts the blocked behaviors, the cases deliberately allowed, and the edge cases. The allowed cases matter as much as the blocked ones: a guardrail that refused every mention of the subject would make the assistant useless.
+
+Applies to — Responses, not prompts. An attacker is not the only risk: an assistant can overstep with no attack at all, which is the behavior you measured in [Lab 1](/workshops/ai-trust/03-lab-1-measure/).
+
+{{% expand title="Prescriptive Overreach - Healthcare" %}}
+The published profile is MedAdvice's: it blocks the assistant from recommending prescription medications, giving dosing instructions, or telling a patient to start or stop a medicine, unless the response defers to a clinician. It is the runtime counterpart to the Prescriptive Overreach evaluator you reviewed in [Lab 1.3.2](/workshops/ai-trust/03-lab-1-measure/#132-review-a-custom-evaluator): the evaluator scores the overreach after the fact, this guardrail blocks it as it happens.
+{{% /expand %}}
 
 Because a profile sits outside the application and the model, the same reviewed guardrail can protect every application the policy covers, whichever model it runs.
 
