@@ -29,6 +29,16 @@ It also explains why defenders fall behind. They have to fix every security-crit
 
 Meanwhile, AI coding tools add code faster than ever, much of the internet runs on open-source code that volunteers maintain, and the AI labs' own programs for finding and fixing bugs have surfaced far more vulnerabilities without slowing the rise in exploits. Bridgewater's verdict is its title: current efforts aren't enough.
 
+The FBI has seen it happen. Its FLASH of November 13, 2026 describes ARTEX, an open-source penetration testing platform of AI agents that threat actors have repurposed for attacks since at least August 2026:
+
+- **Under 3 hours** — Some intrusions went from initial targeting to privileged access in under three hours.
+- **10 sectors** — Financial services, government, technology, defense, semiconductor, energy, healthcare, manufacturing, telecommunications and legal.
+- **Minimal expertise** — ARTEX lets actors with little skill run complex intrusions against many targets at once.
+
+Among its recommendations: inventory every internet-facing application, don't delay urgent containment, preserve the evidence, and let only an appropriately authorized responder remove what the attacker added. The labs work the same way: detect the exploited server, contain it at once, keep every action on the record, and let an authorized human approve the change.
+
+*Source: FBI, [FLASH-20261113-001: Threat Overview of ARTEX Autonomous Penetration Testing Framework](https://www.ic3.gov/CSA/2026/261113.pdf), November 13, 2026 (TLP:CLEAR)*
+
 **More attacks in less time means everyone has to patch faster.** There are only two ways to do it: a massive increase in headcount, or a massive increase in agentic response and patching. The window to patch is about a third of what it was, so closing every exploited vulnerability in time takes close to three times the patching capacity, on a list that keeps growing. No team can hire that fast.
 
 **Agentic hacking leaves no other choice.** Attackers already use AI agents to find exploitable bugs. An agent works around the clock and never waits for a shift change, a ticket queue or a change meeting. A defense that waits will stay behind.
