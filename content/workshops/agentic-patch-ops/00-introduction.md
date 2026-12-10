@@ -9,11 +9,11 @@ weight      = 5
 
 {{< tour >}}
 
-## The Problem: More Attacks, Less Time to Patch
+## The Problem: Agentic Hacking at Machine Speed {#the-problem-more-attacks-less-time-to-patch}
 
 Every week the scanners report more vulnerabilities than a team can patch, and attackers go straight for the ones in CISA's Known Exploited Vulnerabilities catalog. The question that matters is not which CVEs exist, but *which one is being exploited right now, and how fast can we close it everywhere it lives?*
 
-AI has made that race much harder to win. Bridgewater Associates tracks cyber incidents in its own time series, built from public disclosures, media coverage and company filings. For nearly a decade the count climbed slowly. In recent months it has gone near-vertical, since the first truly cyber-capable open-source models were released in the summer of 2026.
+Agentic hacking has made that race much harder to win. Attackers now run agentic hacking harnesses: software that wraps a cyber-capable AI model in agents that find, chain and exploit bugs with little human input. Bridgewater Associates tracks cyber incidents in its own time series, built from public disclosures, media coverage and company filings. For nearly a decade the count climbed slowly. In recent months it has gone near-vertical, since the first truly cyber-capable open-source models were released in the summer of 2026.
 
 ![Bridgewater's chart of estimated total cyber incidents, a 60-day moving average, annualized, from 2017 to 2026: a slow climb from about 1,500 to about 4,000, then a near-vertical rise toward 10,000 after a line marking the GLM 5.3 weight release](/images/image-790.png)
 
@@ -35,17 +35,17 @@ The FBI has seen it happen. Its FLASH of November 13, 2026 describes ARTEX, an o
 - **10 sectors** — Financial services, government, technology, defense, semiconductor, energy, healthcare, manufacturing, telecommunications and legal.
 - **Minimal expertise** — ARTEX lets actors with little skill run complex intrusions against many targets at once.
 
-Among its recommendations: inventory every internet-facing application, don't delay urgent containment, preserve the evidence, and let only an appropriately authorized responder remove what the attacker added. The labs work the same way: detect the exploited server, contain it at once, keep every action on the record, and let an authorized human approve the change.
+Among its recommendations: inventory every internet-facing application, don't delay urgent containment, preserve the evidence, and let only an appropriately authorized responder remove what the attacker added. The labs work the same way: detect the exploited server, contain it at once, keep every action on the record, and let an authorized human approve the change. Attackers already run agents. Following that advice at their speed takes agents of your own, and the trust to turn them on.
 
 *Source: FBI, [FLASH-20261113-001: Threat Overview of ARTEX Autonomous Penetration Testing Framework](https://www.ic3.gov/CSA/2026/261113.pdf), November 13, 2026 (TLP:CLEAR)*
 
-**More attacks in less time means everyone has to patch faster.** There are only two ways to do it: a massive increase in headcount, or a massive increase in agentic response and patching. The window to patch is about a third of what it was, so closing every exploited vulnerability in time takes close to three times the patching capacity, on a list that keeps growing. No team can hire that fast.
+**First the speed: headcount or agents.** More attacks in less time means everyone has to patch faster, and there are only two ways to do it: a massive increase in headcount, or a massive increase in agentic response and patching. The window to patch is about a third of what it was, so closing every exploited vulnerability in time takes close to three times the patching capacity, on a list that keeps growing. No team can hire that fast.
 
-**Agentic hacking leaves no other choice.** Attackers already use AI agents to find exploitable bugs. An agent works around the clock and never waits for a shift change, a ticket queue or a change meeting. A defense that waits will stay behind.
+**Agentic hacking leaves no other choice.** A harness like ARTEX works around the clock and never waits for a shift change, a ticket queue or a change meeting. A defense that waits will stay behind.
 
-**Only with trust can you deploy an agentic solution.** An agent that can patch production can also break it. It acts with whatever access it is given, and nobody can tell afterwards who it acted for unless that was recorded at the time. No team will hand production to an agent it can't trust, however fast it patches.
+**Then the trust: reactive or trusted agents.** An agent that can patch production can also break it. It acts with whatever access it is given, and nobody can tell afterwards who it acted for unless that was recorded at the time. A team that can't prove who its agents act for keeps them off and stays reactive: every fix waits for a human and a change meeting. Trusted agents act for a named human, within that human's authority, and every call is checked before it runs, so the team can turn them on.
 
-**The speed has to come from agents, and only with trust can you deploy them. The controls are what make it safe to turn them on: a confirmed incident, a plan, a named operator whose role comes from Cisco Duo, an approved normal change, and proof that the fix worked.**
+**You need both. Agents give you the speed; trust is what lets you turn them on. The controls are what earn that trust: a confirmed incident, a plan, a named operator whose role comes from Cisco Duo, an approved normal change, and proof that the fix worked.**
 
 ---
 
@@ -55,7 +55,7 @@ Among its recommendations: inventory every internet-facing application, don't de
 
 It takes both. The Agentic SOC answers *which vulnerability is being exploited right now*; without agentic patching, the fix still waits in a queue. Agentic patching answers *how fast can we close it everywhere it lives*; without the Agentic SOC, it doesn't know where to start.
 
-**Trust is what lets you deploy them.** So the workshop puts the two together inside controls you can see. It starts and ends in **Splunk Enterprise Security**. An AI agent, PatchBot, does the patching, and every step around it is a Splunk or Cisco control you can watch working:
+**Trust is what lets you turn them on.** So the workshop puts the two together inside controls you can see. It starts and ends in **Splunk Enterprise Security**. An AI agent, PatchBot, does the patching, and every step around it is a Splunk or Cisco control you can watch working:
 
 **Splunk Enterprise Security** detects the exploitation by joining the attack traffic with the vulnerability inventory, and its **Agentic SOC** triages the finding.
 
