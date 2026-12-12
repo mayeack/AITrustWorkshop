@@ -176,7 +176,7 @@ Click on **Findings**.
 
 Filters — The search, the type and the time range narrow the queue to one kind of finding. In a busy SOC, this is how an analyst works one incident without the noise of the rest.
 
-Finding — The title names the exploited CVE and the server, the entity is the server under attack, and the score is the finding's risk.
+Finding — The title names the exploited CVE and the server, the entity is the server under attack, and the score is the finding's risk. The red number beside the server is its entity risk score: risk from every detection on that server over the last seven days, shared by the whole room.
 
 Scroll the table to the right.
 
@@ -210,9 +210,23 @@ The finding opens with the Agentic SOC's triage already attached, so the analyst
 
 Description — Names the attacking address, the exploit requests it sent, the server under attack and what that server answered. The finding states its evidence, not just an alert name.
 
-Owner, Status, Urgency, Sensitivity and Disposition — Who owns the finding and how it is judged. Filling them is what turns an alert into accountable casework.
+Owner, Status, Urgency, Sensitivity and Disposition — Who owns the finding and how it is judged. Urgency is Critical because Enterprise Security combines the exploit's critical severity with web-prod-01's critical priority in the server inventory.
 
 Summary — The Agentic SOC's determination, severity and confidence, with a plain-language explanation. The machine's judgment arrives with its reasoning, so a human can accept or overturn it.
+
+Scroll the finding down to **Destination**.
+
+![Destination menu](/images/image-899.png)
+
+Under **Destination**, open the menu next to **web-prod-01** and choose **Asset Center**. It opens in a new browser tab.
+
+![Asset center](/images/image-900.png)
+
+Asset center — web-prod-01's record in the server inventory: critical priority, owner team web-platform, business unit pseudoco-commerce, an internet-facing production web server. That record is why the finding is Critical.
+
+Close the Asset center tab and scroll the finding back up to the summary.
+
+![Finding with the Agentic SOC's triage](/images/image-664.png)
 
 Under the summary, three closed sections show how the Agentic SOC reached its verdict. Click on **Evidence**.
 
